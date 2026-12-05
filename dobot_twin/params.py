@@ -119,7 +119,7 @@ class TwinParams:
 
     @classmethod
     def fablab(cls) -> "TwinParams":
-        """The real FabLab Gaziantep cell as measured on 2026-09-27 (hand-guided
+        """The real lab cell as measured on 2026-09-27 (hand-guided
         camera-arm calibration, rms 2.3 mm; belt axis and width from the camera's belt-plane pixels and the white
         side rails). World xy = magician_base_link xy (the robot stands at the origin), world z = base z + 0.1313.
         The belt runs diagonally past the robot: parts travel from the motor end towards the arm."""

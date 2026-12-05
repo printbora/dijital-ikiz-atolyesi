@@ -9,7 +9,8 @@ rengine göre kutulara bırakıyor. Hepsi **MuJoCo** fizik motorunda, Python ile
 
 1. Simülasyonu kendi bilgisayarınızda **kurup çalıştıracaksınız** (yaklaşık 10 dakika).
 2. Kolu **düğmelerle kendiniz süreceksiniz** ve sensörlerin ne gördüğünü izleyeceksiniz.
-3. Yapay zeka asistanınızla **kendi sisteminizin** (uçak, drone, robot…) dijital ikizini kuracaksınız.
+3. Yapay zeka asistanınızla **kendi sisteminizin** (drone, uçak, kara aracı, robot…) simülasyonunu kuracaksınız:
+   ör. motor KV'si ya da kanat açıklığı değişince ne olur, Pixhawk PID ayarı nasıl yapılır.
 
 ---
 
@@ -190,17 +191,20 @@ Bu depo yapay zeka asistanlarının okuması için yazılmış iki rehber içeri
 
 - [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md): dijital ikizin katmanları, tasarım kararları ve gerçek sistemle ikiz
   arasındaki farktan çıkan dersler.
-- [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md): fizik motorunu uçağa, drone'a ya da kendi STL dosyalarınıza uyarlama ve
-  hangi programların kurulacağı.
+- [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md): fizik motorunu uçağa, drone'a, kara aracına ya da kendi STL
+  dosyalarınıza uyarlama, hangi programların kurulacağı ve hazır tarifler (motor KV'si, kanat açıklığı ve havada
+  kalma süresi, Pixhawk PID ayarı, kara aracı).
 
 Claude, ChatGPT, Copilot, Cursor gibi bir asistana bu depoyu verin ve şunu yazın. Köşeli parantezleri kendi
 bilgilerinizle doldurun:
 
-> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku. Ben **[sistemim: ör. sabit
-> kanatlı bir İHA]** için bir dijital ikiz kurmak istiyorum. Cevaplamak istediğim soru: **[ör. ağırlık merkezi
-> kayarsa irtifa tutma bozulur mu?]**. Elimdeki veriler: **[ör. STL dosyaları, tartılmış ağırlık, uçuş kaydı]**.
-> Bilgisayarım: **[Windows / Ubuntu / macOS]**. Önce bana sorular sor, sonra bir plan yaz, sonra çalışan en basit
-> ikizi kur.
+> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku. Kendi simülasyonumu nasıl
+> yapacağımı öğrenmek istiyorum. Sistemim: **[ör. 4 rotorlu drone / sabit kanatlı model uçak / tekerlekli robot]**.
+> Simülasyonda görmek istediklerim: **[ör. motor KV'sini değiştirince uçuş süresi ve akım nasıl değişir · kanat
+> açıklığını değiştirince ne kadar havada kalır · Pixhawk PID ayarlarını simülasyonda nasıl yaparım]**.
+> Elimdeki veriler: **[ör. STL dosyaları, tartılmış ağırlık, motor/pervane/batarya bilgisi, uçuş kaydı]**.
+> Bilgisayarım: **[Windows / Ubuntu / macOS]**. Önce bana eksik bilgiler için sorular sor, sonra bir plan yaz,
+> sonra çalışan en basit simülasyonu kur ve istediğim parametreyi tarayıp sonucu tabloyla göster.
 
 STL dosyalarınız varsa önce şunu çalıştırın. Dosyanın birimini, boyutlarını, ağırlık merkezini ve ataletini
 gösterir:

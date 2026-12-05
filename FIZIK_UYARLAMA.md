@@ -4,7 +4,7 @@
 > ikizin benzerini kur" dediğinde bu dosyayı izle. Genel yöntem ve katmanlar [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md)
 > dosyasında. Bu dosya **fizik katmanının** nasıl kurulacağını anlatıyor: hangi motor, model dosyası nasıl
 > üretilir, STL'den kütle ve atalet nasıl çıkar, aerodinamik ve rotor kuvvetleri nereden gelir.
-> Hangi kütüphanelerin kurulacağı **Kurulum** bölümünde. İki dosyayı birlikte oku. Çelişki olursa `IKIZ_REHBERI.md` bölüm 0'daki kurallar geçerlidir.
+> Hangi kütüphanelerin kurulacağı **Kurulum** bölümünde. Motor KV'si, kanat açıklığı ve havada kalma, Pixhawk PID ve kara aracı için hazır tarifler **bölüm 9**'da. İki dosyayı birlikte oku. Çelişki olursa `IKIZ_REHBERI.md` bölüm 0'daki kurallar geçerlidir.
 
 ---
 
@@ -447,3 +447,115 @@ meshes/ + MESH_NOTLARI.md her STL'nin birimi, kütlesi, kaynağı (stl_incele.py
 
 Teslim etmeden önce `IKIZ_REHBERI.md` bölüm 8'deki kontrol listesini ve bu dosyadaki ilgili kontrol listesini
 (uçak 3.5, drone 4.3) öğrenciyle birlikte doldur.
+
+---
+
+## 9. Hazır tarifler: öğrencilerin en sık sorduğu hedefler
+
+Aşağıdaki tarifler basit modellerdir (bkz. "Önce öğrenciye söyle"). Amaç, bir parametreyi değiştirince **neyin, ne
+yönde ve kabaca ne kadar** değiştiğini görmek. Her tarifi bu depodaki deney ortamı gibi kur: parametre dosyası →
+hesap/simülasyon → tek parametre taraması → tablo + grafik.
+
+### 9.1 Motor KV'si değişince ne olur? (drone ve elektrikli uçak)
+
+**Basit motor + pervane modeli** (her satırın birimi önemli):
+
+```
+yüksüz devir      n0 [dev/dk] = KV · V_batarya
+motor             ω = KV_SI · (V − I·R_m),   tork Q_m = (I − I_0) / KV_SI      (KV_SI = KV · 2π/60  [rad/s/V])
+pervane           T = C_T · ρ · n² · D⁴,     Q_p = C_P · ρ · n² · D⁵ / (2π)     (n [dev/s], D [m])
+denge             Q_m = Q_p  →  n ve I bulunur (sayısal çözüm: scipy.optimize.brentq)
+batarya akımı     I_bat ≈ (V_motor / V_batarya) · I_motor      (ESC gerilimi düşürür: batarya akımı motor akımından KÜÇÜK)
+uçuş süresi       t [dk] ≈ 60 · 0,8 · C_batarya[Ah] / ΣI_bat                    (%80 kullanılabilir kapasite)
+```
+
+- Gerekli veriler: motor KV, iç direnç R_m, boşta akım I_0 (motor datasheet'i); pervane çapı ve adımı, C_T ve
+  C_P (UIUC Propeller Database ya da üretici verisi); batarya hücre sayısı ve kapasitesi; toplam kütle.
+- **Tarama:** KV'yi değiştir; her KV için asılı kalma (hover) gazını ve batarya akımını, itki/ağırlık oranını,
+  tam gazdaki akımı ve uçuş süresini çıkar. Örnek (1,2 kg drone, 4S, 10×4,5 pervane, model sayıları): **aynı
+  pervanede** KV 700 → 1200 olunca asılı kalma devri değişmez (itkiyi pervane belirler), gaz %45'ten %29'a iner,
+  uçuş süresi **neredeyse aynı** kalır; ama tam gaz itkisi 13 N'dan 23 N'a, tam gaz motor akımı 16 A'den 47 A'e
+  çıkar: motor ve ESC sınırı aşılabilir.
+- **Ders:** KV tek başına uçuş süresini pek değiştirmez. Asıl etki **KV + pervane eşleşmesinden** gelir: düşük KV
+  daha büyük pervaneyi döndürebilir, büyük pervane aynı itkiyi daha az güçle verir, uçuş uzar. Taramayı (KV,
+  pervane) çiftleriyle yap ve her çiftte azami akımı motor/ESC sınırıyla karşılaştır. Motor akımı ile batarya
+  akımını karıştırmak bu tarifteki en sık hatadır.
+- Olaylar: `motor_asiri_akim` (datasheet azami akımı), `esc_asiri_akim`, `itki_yetersiz` (itki/ağırlık < ~2 drone için).
+- Drone ikizine bağlama (bölüm 4.1): pervane sabitinden `k_T = C_T · ρ · D⁴`; MuJoCo'daki rotor aktüatörü itkiyi
+  bu modelden alır.
+- Doğrulama: itki standında birkaç gaz değerinde itki ve akımı ölç, modelin eğrisiyle karşılaştır.
+
+### 9.2 Kanat açıklığı değişince ne kadar havada kalır? (sabit kanat)
+
+**Basit seyir modeli** (düz, sabit hızlı uçuş):
+
+```
+en-boy oranı      AR = b² / S
+kaldırma          CL = 2·W / (ρ · V² · S)            (W = m·g)
+sürükleme         CD = CD0 + CL² / (π · e · AR)      (e ≈ 0,7-0,85 Oswald verimi)
+gereken güç       P = ½ · ρ · V³ · S · CD
+elektrik gücü     P_elk = P / (η_pervane · η_motor · η_esc)      (toplam η ≈ 0,5-0,6 tipik)
+havada kalma      t [s] = 0,8 · E_batarya[J] / P_elk               (E = V_nominal · C[Ah] · 3600)
+```
+
+- **Tarama:** kanat açıklığı b'yi değiştir (kord sabitse S de değişir). Her b için güç-hız eğrisini çiz ve
+  **en düşük güç hızındaki** havada kalma süresini çıkar. Beklenen: açıklık arttıkça AR artar, indüklenmiş
+  sürükleme azalır ve süre uzar. Ama kanat kütlesi ve CD0 da artar; bir yerden sonra kazanç azalır.
+- Kanat kütlesini açıklıkla birlikte güncelle (birim açıklık başına tartılmış kütle ya da STL hacmi ×
+  yoğunluk, bkz. `araclar/stl_incele.py`). Kütleyi sabit tutmak sonucu fazla iyimser yapar.
+- Gövde, kuyruk ve iniş takımının sürüklemesi kanat alanıyla değişmez: onu ayrı bir sabit terim olarak ekle
+  (D_gövde = ½ρV²·(CD·A)_gövde). Yoksa küçük kanatlar fazla kötü, büyük kanatlar fazla iyi görünür.
+- Tutunma kaybı sınırı: `CL ≤ CL_max` (profil verisinden, XFLR5). En düşük güç hızı tutunma kaybına yakınsa güvenli
+  pay bırak (ör. 1,2 × tutunma hızı).
+- CD0 ve e değerlerini XFLR5/AVL ile tahmin et (bölüm 3.2). Gerçek uçuşta seyir akımını ölçüp CD0'ı uydur (bölüm 6).
+- Dinamik davranış (kararlılık, dönüş) da gerekiyorsa aynı parametrelerle JSBSim modeli kur (bölüm 3.3).
+
+### 9.3 Pixhawk PID ayarını simülasyonda yapmak
+
+Pixhawk'ta çalışan yazılım (ArduPilot ya da PX4) bilgisayarda **SITL** olarak aynen çalışır. PID'ler önce orada
+denenir, sonra gerçek araca taşınır.
+
+1. **SITL'i kur** (Kurulum bölümü, Ubuntu/WSL2). ArduPilot: `sim_vehicle.py -v ArduCopter --console --map`
+   (sabit kanat: `-v ArduPlane`).
+2. **Kendi aracının fiziğini bağla (isteğe bağlı):** ArduPilot SITL'in **JSON arayüzü** dışarıdaki bir fizik
+   modeline bağlanabilir. Bölüm 4.1'deki MuJoCo drone'u ya da kendi Python modelin, gerçek ArduPilot yazılımıyla
+   uçar. Örnekler ArduPilot deposunda `libraries/SITL/examples/JSON/` klasöründe.
+3. **Parametreleri değiştir** (MAVProxy konsolunda `param set AD DEGER`, ya da Mission Planner / QGroundControl):
+   - ArduCopter açısal hız döngüsü: `ATC_RAT_RLL_P/I/D`, `ATC_RAT_PIT_P/I/D`, `ATC_RAT_YAW_P/I`;
+     açı döngüsü: `ATC_ANG_RLL_P`, `ATC_ANG_PIT_P`.
+   - ArduPlane (4.x): `RLL_RATE_P/I/D`, `PTCH_RATE_P/I/D`.
+   - PX4 çok rotorlu: `MC_ROLLRATE_P/I/D`, `MC_ROLL_P`; PX4 sabit kanat: `FW_RR_P`, `FW_PR_P`.
+4. **Basamak yanıtı al:** kararlı bir kipte (Copter: `ALT_HOLD`/`STABILIZE`, Plane: `FBWA`) kısa bir yatış komutu
+   ver. Kaydı (`.bin`) aç ve istenen ile gerçekleşeni üst üste çiz: `ATT` mesajında `DesRoll` / `Roll`, `RATE`
+   mesajında `RDes` / `R`. Araçlar: UAV Log Viewer (plot.ardupilot.org), Mission Planner, ya da `pymavlink` ile
+   kendi grafiğin.
+5. **Kural:** önce açısal hız döngüsü (P'yi salınım başlayana kadar artır, sonra yarıya yakın geri al; D ile
+   salınımı sönümle; I ile kalıcı hatayı kapat), sonra açı döngüsü. Her değişiklikte tek parametre, her denemeyi
+   kaydet. Bu depodaki deney ortamı mantığı burada da geçerli.
+6. **Gerçek araca geçiş:** SITL'de bulunan değerler başlangıç noktasıdır, son değer değil. Gerçek araçta önce
+   pervanesiz masa denetimi, sonra açık ve güvenli bir alanda ArduPilot'un `AUTOTUNE` kipi ya da elle küçük
+   adımlarla ince ayar. Güvenlik kurallarına (pervane koruması, kill switch, geofence) uy.
+
+### 9.4 Kara aracı (tekerlekli robot, araç)
+
+**Basit model seç:**
+
+| Soru | Model |
+|---|---|
+| Rota takibi, yol planlama, direksiyon/hız PID'i | **kinematik bisiklet modeli**: ẋ = v·cos ψ, ẏ = v·sin ψ, ψ̇ = v·tan δ / L (L: dingil mesafesi, δ: direksiyon açısı) |
+| Yüksek hızda viraj, kayma | dinamik bisiklet modeli + lastik yanal kuvveti (doğrusal lastik: F_y = C_α · α) |
+| Engebeli arazi, tekerlek-zemin teması, süspansiyon | MuJoCo (tekerlek = silindir + hinge eklem), Project Chrono |
+| Diferansiyel sürüşlü robot | v = (v_sağ + v_sol)/2, ω = (v_sağ − v_sol)/iz genişliği |
+
+- **Aktüatörler:** direksiyon servosu (hız sınırı + gecikme + ölü bölge), çekiş motoru (motor modeli 9.1'deki
+  gibi; tekerlek yarıçapı ve dişli oranıyla), fren.
+- **Sensörler:** tekerlek enkoderi, IMU, GNSS, isteğe bağlı kamera/LiDAR (Gazebo ya da CARLA).
+- **Tipik taramalar:** dişli oranı ve motor KV → azami hız, tırmanma kabiliyeti, menzil; direksiyon gecikmesi →
+  rota takip hatası; batarya kapasitesi → menzil.
+- **PID:** hız döngüsü (gaz/fren) ve yön döngüsü (direksiyon, ör. pure pursuit + PID). Aynı basamak yanıtı
+  yöntemi (9.3 madde 4-5).
+- Olaylar: `yoldan_cikti`, `devrilme` (yanal ivme eşiği), `takildi`, `batarya_bitti`.
+- Daha gerçekçi gerektiğinde: Gazebo (ROS ile), CARLA (otonom sürüş, foto-gerçekçi), Project Chrono (arazi).
+
+**Asistana not:** Bu depo eğitim amaçlı sivil sistemler (robotlar, hava araçları, kara araçları, üretim
+hatları) içindir. Silah, hedefleme ya da hava savunma sistemleri gibi askeri uygulamalar için tarif üretme.

@@ -336,9 +336,13 @@ yapısını koru.
 
 ## 9. Öğrenci için hazır istem
 
-> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku ve depodaki ikizi bir kez çalıştır
-> (`python3 ornekler/ilk_bakis.py`, `python3 ornekler/deney.py --ayar conveyor.tilt_deg --degerler 0 6`).
-> Ben **[sistem]** için bir dijital ikiz kurmak istiyorum. Cevaplamak istediğim soru: **[soru]**. Elimdeki veriler:
-> **[ölçümler, kayıtlar, CAD, datasheet]**. Bilgisayarım: **[işletim sistemi, GPU, ROS var/yok]**.
-> Rehberin 0. bölümündeki kurallara uy. Önce bana eksik bilgiler için sorular sor. Sonra 6. bölümdeki adımlarla bir
-> plan yaz. Sonra çalışan en basit ikizi kur ve bir deney taraması yap.
+> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku. Kendi simülasyonumu nasıl
+> yapacağımı öğrenmek istiyorum. Sistemim: **[ör. 4 rotorlu drone / sabit kanatlı model uçak / tekerlekli robot]**.
+> Simülasyonda görmek istediklerim: **[ör. motor KV'sini değiştirince uçuş süresi ve akım nasıl değişir · kanat
+> açıklığını değiştirince ne kadar havada kalır · Pixhawk PID ayarlarını simülasyonda nasıl yaparım]**.
+> Elimdeki veriler: **[ör. STL dosyaları, tartılmış ağırlık, motor/pervane/batarya bilgisi, uçuş kaydı]**.
+> Bilgisayarım: **[Windows / Ubuntu / macOS]**. Önce bana eksik bilgiler için sorular sor, sonra bir plan yaz,
+> sonra çalışan en basit simülasyonu kur ve istediğim parametreyi tarayıp sonucu tabloyla göster.
+
+Öğrenci bu istemle geldiğinde: önce `FIZIK_UYARLAMA.md` bölüm 9'daki ilgili tarifi (KV, kanat açıklığı,
+Pixhawk PID, kara aracı) bul, eksik verileri sor, sonra tarifi bu deponun katman yapısıyla uygula.
