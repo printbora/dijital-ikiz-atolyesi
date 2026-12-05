@@ -1,0 +1,6 @@
+mujoco>=3.2        # 3.14 ile sınandı
+numpy
+scipy              # canli/ (görüntü işleme)
+matplotlib
+imageio
+pytest

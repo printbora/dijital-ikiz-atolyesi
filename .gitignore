@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+cikti/
+.pytest_cache/
+deneyler/_eski_ezilme_hatali/

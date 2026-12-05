@@ -1,0 +1,128 @@
+[
+ {
+  "ayar": "kalibrasyon.kamera_x_mm",
+  "degerler": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   12
+  ],
+  "ne": "Gerçek kamera, denetleyicinin kalibrasyonda bildiği yerden x yönünde kayık (el-göz kalibrasyon hatası).",
+  "yorum": "6 mm'ye kadar teslim %94-100, 8 mm'de %11, 12 mm'de 0. Kayma vantuzun küp yüzündeki sızdırmazlık penceresini (~5,5 mm) aşınca vantuz küpe değiyor ama tutamıyor (vakum tutmadı). Hata eşiğin altındayken hiçbir belirti yok: tek noktada denemek sağlamlığı göstermez.",
+  "ders": "uçurum etkisi: eşiğe kadar belirti yok"
+ },
+ {
+  "ayar": "kalibrasyon.kamera_z_mm",
+  "degerler": [
+   0,
+   3,
+   6,
+   10,
+   15
+  ],
+  "ne": "Kamera yükseklik hatası: algılanan küp tepesi yanlış yükseklikte -> vantuz ya havada kalır ya ezer."
+ },
+ {
+  "ayar": "kalibrasyon.kamera_yaw_deg",
+  "degerler": [
+   0,
+   0.5,
+   1,
+   2,
+   3
+  ],
+  "ne": "Kameranın kendi ekseni etrafında küçük dönme hatası (açı hatası uzaklıkla büyür)."
+ },
+ {
+  "ayar": "camera.depth_noise_at_1m",
+  "degerler": [
+   0.002,
+   0.01,
+   0.03,
+   0.06
+  ],
+  "ne": "Derinlik sensörü gürültüsü (1 m'de RMS, z^2 ile büyür)."
+ },
+ {
+  "ayar": "denetleyici.BELT_SPEED",
+  "degerler": [
+   0.03,
+   0.06,
+   0.09,
+   0.12
+  ],
+  "ne": "Bant hızı (denetleyici kararı): hız arttıkça küp daha çabuk gelir ama durma/kalkma kayması artar."
+ },
+ {
+  "ayar": "arm.cmd_latency",
+  "degerler": [
+   0.03,
+   0.1,
+   0.3,
+   0.6
+  ],
+  "ne": "Komut gecikmesi (USB komutu -> hareketin başlaması)."
+ },
+ {
+  "ayar": "arm.joint_vel_dps",
+  "degerler": [
+   50,
+   100,
+   200,
+   320
+  ],
+  "ne": "Kol eklem hızı tavanı (derece/s)."
+ },
+ {
+  "ayar": "sahne.kup_surtunme",
+  "degerler": [
+   0.1,
+   0.3,
+   0.6,
+   1.0
+  ],
+  "ne": "Küp-bant/masa sürtünme katsayısı: kaygan küp bantla taşınmaz, kayar."
+ },
+ {
+  "ayar": "conveyor.tilt_deg",
+  "degerler": [
+   0,
+   3,
+   6,
+   10
+  ],
+  "ne": "Bantın kendi ekseni etrafında yana eğikliği."
+ },
+ {
+  "ayar": "arm.suction_radius",
+  "degerler": [
+   0.006,
+   0.008,
+   0.01,
+   0.012
+  ],
+  "ne": "Vantuz yarıçapı: büyük vantuz küp yüzünde daha az hata payı bırakır (sızdırmazlık penceresi)."
+ },
+ {
+  "ayar": "parts.mass",
+  "degerler": [
+   0.005,
+   0.01,
+   0.05,
+   0.2
+  ],
+  "ne": "Küp kütlesi. Bu ikizde vakum ideal bir kaynak (weld) olduğu için kütle tutuşu ETKİLEMEZ: modelin modellemediği şey sonucu değiştirmez."
+ },
+ {
+  "ayar": "timestep",
+  "degerler": [
+   0.001,
+   0.002,
+   0.004,
+   0.008
+  ],
+  "ne": "Fizik motorunun zaman adımı [s]: küçük adım = doğru ama yavaş; büyük adım = hızlı ama temaslar bozulur."
+ }
+]
