@@ -1,0 +1,406 @@
+{
+ "ayar": "camera.depth_noise_at_1m",
+ "satirlar": [
+  {
+   "deger": 0.002,
+   "teslim_orani": 1.0,
+   "teslim": 30,
+   "yanlış kutu": 0,
+   "düşürülen": 0,
+   "banttan düşen": 0,
+   "ezilen": 0,
+   "çarpılan": 0,
+   "vakum tutmadı": 0,
+   "kol alarmı": 0,
+   "ilk_teslim_s": 10.8,
+   "gercek_zaman_kati": 0.7,
+   "hata": ""
+  },
+  {
+   "deger": 0.01,
+   "teslim_orani": 0.9666666666666667,
+   "teslim": 29,
+   "yanlış kutu": 0,
+   "düşürülen": 1,
+   "banttan düşen": 0,
+   "ezilen": 0,
+   "çarpılan": 0,
+   "vakum tutmadı": 0,
+   "kol alarmı": 0,
+   "ilk_teslim_s": 10.8,
+   "gercek_zaman_kati": 0.8,
+   "hata": ""
+  },
+  {
+   "deger": 0.03,
+   "teslim_orani": 0.3333333333333333,
+   "teslim": 10,
+   "yanlış kutu": 2,
+   "düşürülen": 0,
+   "banttan düşen": 8,
+   "ezilen": 0,
+   "çarpılan": 0,
+   "vakum tutmadı": 2,
+   "kol alarmı": 0,
+   "ilk_teslim_s": 33.5,
+   "gercek_zaman_kati": 2.2,
+   "hata": ""
+  },
+  {
+   "deger": 0.06,
+   "teslim_orani": 0.0,
+   "teslim": 0,
+   "yanlış kutu": 0,
+   "düşürülen": 0,
+   "banttan düşen": 18,
+   "ezilen": 0,
+   "çarpılan": 0,
+   "vakum tutmadı": 0,
+   "kol alarmı": 0,
+   "ilk_teslim_s": null,
+   "gercek_zaman_kati": 0.7,
+   "hata": ""
+  }
+ ],
+ "ham": [
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.9,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 97.24941992759705,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.002,
+   "tohum": 0
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.6,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 116.22506928443909,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.002,
+   "tohum": 1
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.9,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 97.81810331344604,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.002,
+   "tohum": 2
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.8,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 109.51251649856567,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.002,
+   "tohum": 3
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.7,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 115.37549757957458,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.002,
+   "tohum": 4
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.9,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 112.96141695976257,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.01,
+   "tohum": 0
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 5,
+    "dropped": 1
+   },
+   "teslim": 5,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.6,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 98.68427348136902,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.01,
+   "tohum": 1
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.8,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 97.51524758338928,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.01,
+   "tohum": 2
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.8,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 99.29224109649658,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.01,
+   "tohum": 3
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.7,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 95.6720700263977,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.01,
+   "tohum": 4
+  },
+  {
+   "say": {
+    "grasp": 2,
+    "release": 2,
+    "wrong_bin": 1,
+    "delivered": 1,
+    "fell_off_belt": 2
+   },
+   "teslim": 1,
+   "kup": 6,
+   "sure": 84.3,
+   "ilk_teslim_s": 48.1,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 42.68492102622986,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.03,
+   "tohum": 0
+  },
+  {
+   "say": {
+    "grasp": 3,
+    "release": 3,
+    "delivered": 3,
+    "no_seal": 1
+   },
+   "teslim": 3,
+   "kup": 6,
+   "sure": 85.2,
+   "ilk_teslim_s": 10.9,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 30.534533739089966,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.03,
+   "tohum": 1
+  },
+  {
+   "say": {
+    "grasp": 3,
+    "release": 3,
+    "wrong_bin": 1,
+    "delivered": 2,
+    "fell_off_belt": 2
+   },
+   "teslim": 2,
+   "kup": 6,
+   "sure": 86.9,
+   "ilk_teslim_s": 34.6,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 36.80964946746826,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.03,
+   "tohum": 2
+  },
+  {
+   "say": {
+    "grasp": 2,
+    "release": 2,
+    "delivered": 2,
+    "fell_off_belt": 2
+   },
+   "teslim": 2,
+   "kup": 6,
+   "sure": 83.0,
+   "ilk_teslim_s": 33.3,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 50.26271867752075,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.03,
+   "tohum": 3
+  },
+  {
+   "say": {
+    "no_seal": 1,
+    "grasp": 2,
+    "release": 2,
+    "delivered": 2,
+    "fell_off_belt": 2
+   },
+   "teslim": 2,
+   "kup": 6,
+   "sure": 85.0,
+   "ilk_teslim_s": 40.7,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 36.386234521865845,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.03,
+   "tohum": 4
+  },
+  {
+   "say": {
+    "fell_off_belt": 2
+   },
+   "teslim": 0,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": null,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 109.63052988052368,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.06,
+   "tohum": 0
+  },
+  {
+   "say": {
+    "fell_off_belt": 4
+   },
+   "teslim": 0,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": null,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 106.95671081542969,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.06,
+   "tohum": 1
+  },
+  {
+   "say": {
+    "fell_off_belt": 3
+   },
+   "teslim": 0,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": null,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 106.38567543029785,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.06,
+   "tohum": 2
+  },
+  {
+   "say": {
+    "fell_off_belt": 5
+   },
+   "teslim": 0,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": null,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 106.58298921585083,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.06,
+   "tohum": 3
+  },
+  {
+   "say": {
+    "fell_off_belt": 4
+   },
+   "teslim": 0,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": null,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 104.70123481750488,
+   "ayar": "camera.depth_noise_at_1m",
+   "deger": 0.06,
+   "tohum": 4
+  }
+ ]
+}

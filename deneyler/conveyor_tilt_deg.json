@@ -1,0 +1,410 @@
+{
+ "ayar": "conveyor.tilt_deg",
+ "satirlar": [
+  {
+   "deger": 0,
+   "teslim_orani": 1.0,
+   "teslim": 30,
+   "yanlış kutu": 0,
+   "düşürülen": 0,
+   "banttan düşen": 0,
+   "ezilen": 0,
+   "çarpılan": 0,
+   "vakum tutmadı": 0,
+   "kol alarmı": 0,
+   "ilk_teslim_s": 10.8,
+   "gercek_zaman_kati": 0.7,
+   "hata": ""
+  },
+  {
+   "deger": 3,
+   "teslim_orani": 0.9666666666666667,
+   "teslim": 29,
+   "yanlış kutu": 0,
+   "düşürülen": 1,
+   "banttan düşen": 0,
+   "ezilen": 0,
+   "çarpılan": 0,
+   "vakum tutmadı": 0,
+   "kol alarmı": 0,
+   "ilk_teslim_s": 10.8,
+   "gercek_zaman_kati": 0.8,
+   "hata": ""
+  },
+  {
+   "deger": 6,
+   "teslim_orani": 1.0,
+   "teslim": 30,
+   "yanlış kutu": 0,
+   "düşürülen": 0,
+   "banttan düşen": 0,
+   "ezilen": 0,
+   "çarpılan": 0,
+   "vakum tutmadı": 0,
+   "kol alarmı": 0,
+   "ilk_teslim_s": 10.8,
+   "gercek_zaman_kati": 0.9,
+   "hata": ""
+  },
+  {
+   "deger": 10,
+   "teslim_orani": 0.9333333333333333,
+   "teslim": 28,
+   "yanlış kutu": 0,
+   "düşürülen": 2,
+   "banttan düşen": 0,
+   "ezilen": 0,
+   "çarpılan": 0,
+   "vakum tutmadı": 0,
+   "kol alarmı": 0,
+   "ilk_teslim_s": 10.8,
+   "gercek_zaman_kati": 1.1,
+   "hata": ""
+  }
+ ],
+ "ham": [
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.9,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 129.11635088920593,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 0,
+   "tohum": 0
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.6,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 120.81414699554443,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 0,
+   "tohum": 1
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.9,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 99.75735282897949,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 0,
+   "tohum": 2
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.8,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 100.15391325950623,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 0,
+   "tohum": 3
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.7,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 99.70917558670044,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 0,
+   "tohum": 4
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 11.0,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 99.41630339622498,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 3,
+   "tohum": 0
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 5,
+    "dropped": 1
+   },
+   "teslim": 5,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.6,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 100.1315188407898,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 3,
+   "tohum": 1
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 11.0,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 98.87506818771362,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 3,
+   "tohum": 2
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.9,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 120.47625494003296,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 3,
+   "tohum": 3
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.7,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 99.07599592208862,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 3,
+   "tohum": 4
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 11.0,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 96.57442808151245,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 6,
+   "tohum": 0
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.5,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 124.72701358795166,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 6,
+   "tohum": 1
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.9,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 72.56108903884888,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 6,
+   "tohum": 2
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 11.0,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 72.89802861213684,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 6,
+   "tohum": 3
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.7,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 73.77184009552002,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 6,
+   "tohum": 4
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 11.0,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 72.8425350189209,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 10,
+   "tohum": 0
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 5,
+    "dropped": 1
+   },
+   "teslim": 5,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.5,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 72.26051425933838,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 10,
+   "tohum": 1
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 5,
+    "dropped": 1
+   },
+   "teslim": 5,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.9,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 74.12445330619812,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 10,
+   "tohum": 2
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 11.0,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 73.23137402534485,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 10,
+   "tohum": 3
+  },
+  {
+   "say": {
+    "grasp": 6,
+    "release": 6,
+    "delivered": 6
+   },
+   "teslim": 6,
+   "kup": 6,
+   "sure": 80.0,
+   "ilk_teslim_s": 10.8,
+   "alarm": "",
+   "hata": "",
+   "duvar_s": 74.10532665252686,
+   "ayar": "conveyor.tilt_deg",
+   "deger": 10,
+   "tohum": 4
+  }
+ ]
+}

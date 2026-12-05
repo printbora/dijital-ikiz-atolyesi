@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-os.environ.setdefault("MUJOCO_GL", "egl")      # kamera görüntüsü ekrandan bağımsız (EGL) çizilir
+os.environ["MUJOCO_GL"] = "glfw"   # pencere (GLFW) açılacak: robot kamerası da aynı altyapıyla çizilmeli, EGL ile karışmaz
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mujoco.viewer  # noqa: E402
 

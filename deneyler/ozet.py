@@ -19,7 +19,7 @@ def ana_kayip(s):
 def main():
     liste = json.loads((BURASI / "hazir.json").read_text())
     ozet = ["# Deney sonuçları: neyi değiştirirsen ne olur?", "",
-            "`python3 ornekler/deney.py --hazir` ile üretildi. Her değer 3 tohum × 6 küp × 80 s simülasyon zamanı.",
+            "`python3 ornekler/deney.py --hazir` ile üretildi. Her değer 5 tohum (farklı rastgele senaryo) × 6 küp × 80 s simülasyon zamanı = 30 küp; 1-2 küplük fark gürültüdür.",
             "Denetleyici her yerde aynı: `cell/controller_baseline.py` (dur-kalk, kameradan algılama).",
             "\"vakum tutmadı\" sayısı **deneme** sayısıdır: vantuz küpe değip tutamadığında saniyede bir kaydedilir.",
             "\"sim hızı\" paralel koşuda ölçüldü, yalnız değerler arasında karşılaştırma içindir.", ""]

@@ -11,7 +11,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "third_party/magician_ros2/dobot_kinematics"))   # varsa (isteğe bağlı)
-os.environ.setdefault("MUJOCO_GL", "egl")
+if sys.platform.startswith("linux"):
+    os.environ.setdefault("MUJOCO_GL", "egl")
 
 from dobot_twin import kinematics as K  # noqa: E402
 from dobot_twin.sim import MOVJ_XYZ, MOVL_XYZ, DobotTwin  # noqa: E402

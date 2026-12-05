@@ -7,7 +7,6 @@ qpos; parts, belt transport and suction are physical. The command surface mirror
 from __future__ import annotations
 
 import math
-import os
 from dataclasses import dataclass, field
 
 import mujoco
@@ -509,7 +508,6 @@ class DobotTwin:
     def camera(self, depth=True, camera="d435i_color"):
         """D435i-like colour (uint8 HxWx3, rgb8) and aligned depth (uint16 mm, 0 = no data)."""
         if self._renderer is None:
-            os.environ.setdefault("MUJOCO_GL", "egl")
             c = self.p.camera
             self._renderer = mujoco.Renderer(self.m, c.height, c.width)
         r = self._renderer

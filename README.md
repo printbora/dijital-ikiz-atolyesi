@@ -1,81 +1,258 @@
-# Dijital İkiz Örneği: Dobot Magician + Konveyör + Derinlik Kamerası
+# Dijital İkiz: Robot Kol + Konveyör Bant + Derinlik Kamerası
 
-Gerçek bir robot hücresinin çalışan dijital ikizi: **MuJoCo** fizik motorunda bir Dobot Magician kol, konveyör bant,
-Intel RealSense D435 derinlik kamerası ve renkli küpler. Kol, kameradan küpleri bulup bant üzerinden alıyor ve
-rengine göre kutulara bırakıyor. Aynı denetleyici kodu hem ikizde hem gerçek hücrede (ROS 2) çalışıyor.
+Gerçek bir robot hücresinin bilgisayardaki kopyası. Kol, kameradan bant üzerindeki küpleri buluyor, vakumla alıyor ve
+rengine göre kutulara bırakıyor. Hepsi **MuJoCo** fizik motorunda, Python ile çalışıyor.
 
 ![ikiz çalışırken](belgeler/bolum.gif)
 
-![sahne ve kamera görüntüsü](belgeler/ilk_bakis.png)
+**Bu sayfada üç şey yapacaksınız:**
 
-Bu depo iki amaca hizmet ediyor:
+1. Simülasyonu kendi bilgisayarınızda **kurup çalıştıracaksınız** (yaklaşık 10 dakika).
+2. Kolu **düğmelerle kendiniz süreceksiniz** ve sensörlerin ne gördüğünü izleyeceksiniz.
+3. Yapay zeka asistanınızla **kendi sisteminizin** (uçak, drone, robot…) dijital ikizini kuracaksınız.
 
-1. **Çalışan bir örnek:** kurup çalıştırabilir, kolu izleyebilir, kodu değiştirebilirsiniz.
-2. **Kendi ikizinizi kurmak için şablon:** [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md) yapay zeka asistanınızın
-   (Claude, ChatGPT, Copilot, Cursor…) okuyacağı biçimde yazıldı. Bu ikizin nasıl kurulduğunu, hangi parçanın
-   neden öyle olduğunu ve başka bir sisteme (uçak, drone, araç, üretim hattı…) nasıl uyarlanacağını anlatır.
+---
 
-## Hızlı başlangıç
+## 1. Kurulum
 
+Ekran kartı gerekmez. Ubuntu 22.04'te sınandı. Windows ve macOS'te de çalışması beklenir ama orada denenmedi.
+
+### Adım 1: Python ve Git'i kurun
+
+**Windows**
+1. [python.org/downloads](https://www.python.org/downloads/) adresinden Python 3.10 ya da üstünü indirin.
+   Kurulumun ilk ekranında **"Add python.exe to PATH"** kutusunu işaretleyin.
+2. [git-scm.com](https://git-scm.com/download/win) adresinden Git'i kurun. Bu adım isteğe bağlıdır, Adım 2'de ZIP
+   ile de indirebilirsiniz.
+
+**Ubuntu / Debian**
 ```bash
-git clone https://github.com/printbora/dobot-dijital-ikiz && cd dobot-dijital-ikiz
-python3 -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
+sudo apt update
+sudo apt install python3 python3-venv python3-pip python3-tk git
+```
+
+**macOS**
+1. [python.org/downloads](https://www.python.org/downloads/) adresinden Python 3.10 ya da üstünü kurun.
+2. Terminalde `git --version` yazın. Git yoksa macOS kurmayı önerir.
+
+### Adım 2: Projeyi indirin
+
+Git ile:
+```bash
+git clone https://github.com/printbora/dobot-dijital-ikiz
+```
+Git yoksa: bu sayfanın üstündeki yeşil **Code** düğmesi → **Download ZIP** → ZIP'i açın.
+
+### Adım 3: Proje klasöründe bir terminal açın
+
+- **Windows:** klasörü Dosya Gezgini'nde açın, adres çubuğuna `cmd` yazıp Enter'a basın.
+- **Ubuntu:** klasöre sağ tıklayın → **Terminalde Aç**.
+- **macOS:** Terminal'de `cd ` yazın (sonunda boşluk var), klasörü pencereye sürükleyin, Enter'a basın.
+
+### Adım 4: Sanal ortamı ve paketleri kurun
+
+Sanal ortam, bu projenin paketlerini bilgisayarınızdaki diğer Python işlerinden ayırır.
+
+**Windows**
+```bat
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-
-python3 ornekler/ilk_bakis.py          # sahneyi kur, kamera görüntüsü + derinlik kaydet  -> cikti/
-python3 ornekler/bolum_video.py        # hazır denetleyiciyle bir bölüm koş, GIF kaydet     -> cikti/bolum.gif
-python3 ornekler/izle.py               # MuJoCo penceresinde canlı izle (ekran gerekir)
-python3 -m pytest -q tests/            # ikizin testleri
 ```
 
-ROS yüklü (`source /opt/ros/...`) bir terminalde pytest, ROS'un eklentileri yüzünden `No module named 'yaml'` gibi
-hatalar verebilir: `env -u PYTHONPATH python3 -m pytest -q tests/` ile çalıştırın.
+**Ubuntu / macOS**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-Ekransız bir makinede (sunucu, WSL) görüntü için `MUJOCO_GL=egl` (NVIDIA/Intel GPU) ya da `MUJOCO_GL=osmesa`
-kullanılır; örnekler `egl`'yi varsayar. Windows ve macOS'te `MUJOCO_GL` ayarlamayın (`set MUJOCO_GL=` ile boşaltın).
+Satırın başında `(.venv)` görünüyorsa sanal ortam etkindir. Terminali her yeniden açtığınızda yalnız ikinci satırı
+(`activate`) tekrar çalıştırın.
 
-## Deney ortamı: "Şunu değiştirirsem ne olur?"
+### Adım 5: Çalıştığını görün
 
 ```bash
-python3 ornekler/deney.py --ayar conveyor.tilt_deg --degerler 0 3 6 10          # bant eğimi
-python3 ornekler/deney.py --ayar kalibrasyon.kamera_x_mm --degerler 0 4 8 12   # kamera kalibrasyon hatası
-python3 ornekler/deney.py --ayar denetleyici.BELT_SPEED --degerler 0.03 0.12   # denetleyici kararı
-python3 ornekler/deney.py --hazir                                               # 12 hazır deney -> deneyler/
+python ornekler/ilk_bakis.py
 ```
 
-Her deney tek bir şeyi değiştirir. Aynı görevi birkaç farklı rastgele senaryoyla koşar ve sonucu tabloya ve grafiğe
-döker: teslim oranı, ezilen, düşen ve vakumla tutulamayan küpler, simülasyon hızı. Sonuçlar ve özet
-[`deneyler/OZET.md`](deneyler/OZET.md) dosyasında (`python3 deneyler/ozet.py` günceller).
+> Ubuntu ve macOS'te `python` yerine `python3` yazmanız gerekebilir. Sanal ortam etkinken genellikle ikisi de çalışır.
 
-## Klasörler
+Beklenen çıktı:
+```
+küpler (gerçek konum, yalnız değerlendirme için):
+  #0 red     x=+0.075 y=+0.204 z=0.072 m
+  ...
+kaydedildi: ilk_bakis_derinlik.png ilk_bakis_genel.png ilk_bakis_kamera.png
+```
+
+`cikti/` klasöründe sahnenin üç resmi oluşur: genel görünüm, robot kamerasının gördüğü ve derinlik görüntüsü.
+Hata alırsanız sayfanın sonundaki **Sorun giderme** tablosuna bakın.
+
+---
+
+## 2. Simülasyonu izleyin
+
+```bash
+python ornekler/izle.py
+```
+
+Bir MuJoCo penceresi açılır. Hazır denetleyici 6 küpü sırayla alıp kutularına bırakır (yaklaşık 2 dakika).
+
+- **Sol tuşla sürükleyin:** görüntü döner. **Sağ tuşla sürükleyin:** kayar. **Tekerlek:** yakınlaşır.
+- **Bir küpe çift tıklayıp Ctrl + sağ tuşla sürükleyin:** küpü itersiniz. Kol, kameranın gördüğüne göre tepki verir.
+
+---
+
+## 3. Kolu kendiniz sürün
+
+```bash
+python ornekler/elle_kontrol.py
+```
+
+İki pencere açılır: 3B görünüm ve kumanda paneli. Panel, kolu yönetmenizi ve **sensörlerin o an ne gördüğünü**
+izlemenizi sağlar.
+
+| Ne | Düğme | Klavye (panel seçiliyken) |
+|---|---|---|
+| Vantuzu ileri/geri, sola/sağa götür | x+ x− y+ y− | ↑ ↓ ← → |
+| Yukarı/aşağı | z▲ z▼ | PgUp / PgDn |
+| Vantuzu döndür | r⟲ r⟳ | Q / E |
+| Adım büyüklüğü | 1 / 5 / 10 / 25 mm | |
+| Vakum aç/kapa | vakum AÇ | Boşluk |
+| Bant | kaydırıcı (−120…+120 mm/s), durdur | B |
+| Banda küp ekle | kırmızı / yeşil / mavi / sarı | 1 2 3 4 |
+| Başlangıç konumu | eve dön | H |
+
+**Bir küpü elle alıp kutusuna bırakın:**
+1. **kırmızı** ile bir küp ekleyin. Bandı 60 mm/s'ye getirin.
+2. Küp kolun önüne gelince **durdur**'a basın.
+3. **banttaki en yakın küpün üstüne git** düğmesine basın. Vantuz, kameranın bulduğu küpün 20 mm üstüne gider.
+4. Adımı **5**'e alıp z▼'ye üç kez basın. Sonra adımı **1**'e alıp dört kez daha basın.
+5. **vakum AÇ**. Panelde "tuttu" olayı görünür.
+6. Adımı **25** yapıp z▲ ile kaldırın. Küpü kırmızı kutunun üstüne götürüp vakumu kapatın. Panelde "TESLİM" yazar.
+
+Fazla inerseniz **"EZDİ"**, küpün ortasını kaçırırsanız **"vakum tutmadı"** yazar ve nedeni gösterilir. Kolun
+ulaşamayacağı bir yer isterseniz komut reddedilir ve nedeni alttaki kırmızı satırda görünür.
+
+---
+
+## 4. Robot neyi görüyor?
+
+![robot kamerası](belgeler/kamera.gif)
+
+Kolu yöneten program (denetleyici) **yalnızca** şunları görür:
+
+| Sensör | Ne verir |
+|---|---|
+| Derinlik kamerası, renk | 640×480 görüntü, saniyede 30 kare |
+| Derinlik kamerası, derinlik | her pikselin uzaklığı (mm). Gerçek kameradaki gibi kusurlu: gölgeler, kenarlarda boşluklar, gürültü |
+| Kamera kalibrasyonu | kameranın kola göre nerede durduğu |
+| Kol eklemleri | dört eklemin açısı ve bunlardan hesaplanan vantuz konumu |
+| Kol durumu | hareket ediyor mu, bir komut reddedildiyse nedeni |
+| Vakum ve bant | verilen komutlar ve bandın hızı |
+
+**Vakum basıncı sensörü yoktur.** Kol, küpü tutup tutmadığını ancak kameraya bakarak anlar. Simülasyon küplerin
+gerçek yerini bilir; panelin "YER GERÇEĞİ" kutusu bunu gösterir. Ama bu bilgi denetleyiciye **verilmez**, yalnız
+karşılaştırma içindir.
+
+---
+
+## 5. Bir şeyi değiştirin, ne olduğunu görün
+
+![kalibrasyon hatası deneyi](belgeler/deney_kalibrasyon.gif)
+
+Soldaki kamera doğru yerde, sağdakinin yeri 8 mm kaymış. Kol küpün yanına iniyor ve vakum tutmuyor. Bunu kendiniz
+deneyin:
+
+```bash
+python ornekler/deney.py --ayar kalibrasyon.kamera_x_mm --degerler 0 4 8 12
+```
+
+Her değer için aynı görev birkaç kez koşar ve bir tablo ile grafik çıkar (`deneyler/` klasörü). Başka denemeler:
+
+| Komut | Ne değişir |
+|---|---|
+| `--ayar conveyor.tilt_deg --degerler 0 5 10` | bant yana eğik |
+| `--ayar sahne.kup_surtunme --degerler 0.1 1.0` | küpler kaygan ya da tutucu |
+| `--ayar arm.cmd_latency --degerler 0.03 0.6` | kol komutlara geç tepki verir |
+| `--ayar camera.depth_noise_at_1m --degerler 0.002 0.03` | kamera daha gürültülü |
+| `--ayar denetleyici.BELT_SPEED --degerler 0.03 0.12` | bant daha hızlı |
+| `--hazir` | 12 hazır deneyin hepsi (yaklaşık 45 dakika) |
+
+Hazır deneylerin sonuçları ve yorumları: [`deneyler/OZET.md`](deneyler/OZET.md)
+
+---
+
+## 6. Kendi sisteminizin dijital ikizini kurun
+
+Bu depo yapay zeka asistanlarının okuması için yazılmış iki rehber içerir:
+
+- [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md): dijital ikizin katmanları, tasarım kararları ve gerçek sistemle ikiz
+  arasındaki farktan çıkan dersler.
+- [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md): fizik motorunu uçağa, drone'a ya da kendi STL dosyalarınıza uyarlama ve
+  hangi programların kurulacağı.
+
+Claude, ChatGPT, Copilot, Cursor gibi bir asistana bu depoyu verin ve şunu yazın. Köşeli parantezleri kendi
+bilgilerinizle doldurun:
+
+> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku. Ben **[sistemim: ör. sabit
+> kanatlı bir İHA]** için bir dijital ikiz kurmak istiyorum. Cevaplamak istediğim soru: **[ör. ağırlık merkezi
+> kayarsa irtifa tutma bozulur mu?]**. Elimdeki veriler: **[ör. STL dosyaları, tartılmış ağırlık, uçuş kaydı]**.
+> Bilgisayarım: **[Windows / Ubuntu / macOS]**. Önce bana sorular sor, sonra bir plan yaz, sonra çalışan en basit
+> ikizi kur.
+
+STL dosyalarınız varsa önce şunu çalıştırın. Dosyanın birimini, boyutlarını, ağırlık merkezini ve ataletini
+gösterir:
+```bash
+python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
+```
+
+> **Not:** Bu yöntem **basit** dijital ikizler içindir: hızlı kurulur, her şeyi görülebilir, sonuçları yaklaşıktır.
+> Daha gerçekçi sonuç gerektiğinde aynı yapı **JSBSim** (uçuş dinamiği), **FlightGear** (uçuş görüntüsü ve arazi),
+> **Gazebo** (robot ve sensör simülasyonu) ya da **PX4/ArduPilot SITL** (gerçek otopilot yazılımı) ile kurulabilir.
+> Asistanınız bunu size `FIZIK_UYARLAMA.md` üzerinden anlatacaktır.
+
+---
+
+## Sorun giderme
+
+| Hata | Çözüm |
+|---|---|
+| `python` ya da `pip` bulunamadı | Windows: Python'u yeniden kurup "Add to PATH" kutusunu işaretleyin. Ubuntu/macOS: `python3` ve `pip3` yazın |
+| `No module named 'mujoco'` | sanal ortam etkin değil: Adım 4'teki `activate` satırını çalıştırın |
+| Windows: `activate` çalışmıyor, "running scripts is disabled" | PowerShell'de bir kez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` çalıştırın ya da `cmd` kullanın |
+| `No module named 'tkinter'` (elle kontrol) | Ubuntu: `sudo apt install python3-tk`. Windows/macOS: Python'u python.org'dan kurun |
+| Linux: `Failed to make the EGL context current` / `EGL` hatası | ekran kartı sürücüsü yoksa: `sudo apt install libosmesa6` ve komutun başına `MUJOCO_GL=osmesa` ekleyin |
+| macOS: pencere açılmıyor, `mjpython` isteniyor | pencereli örneklerde `python` yerine `mjpython` yazın (MuJoCo ile gelir) |
+| ROS kurulu terminalde testler `No module named 'yaml'` veriyor | `env -u PYTHONPATH python3 -m pytest -q tests/` |
+| Pencere çok yavaş | başka ağır programları kapatın; simülasyon gerçek zamana yetişemezse kendini yavaşlatır |
+
+Testleri çalıştırmak için: `python -m pytest -q tests/` (10 test geçmeli, 1 tanesi atlanır).
+
+---
+
+<details>
+<summary><b>Klasörler ve dosyalar</b></summary>
 
 | Klasör | İçerik |
 |---|---|
-| `dobot_twin/` | **İkizin kendisi.** `params.py` (bütün sayılar tek yerde) · `scene.py` (parametreden MuJoCo sahnesi) · `kinematics.py` (kolun ileri/ters kinematiği) · `sim.py` (zaman adımı, kol hareketi, vakum, bant, kamera kusurları, olay kaydı) |
-| `cell/` | **Ortak arayüz.** `api.py`: denetleyicinin konuştuğu tek arayüz (`SimCell` = ikiz). `ros_cell.py`: aynı arayüzün gerçek hücre (ROS 2) karşılığı. `controller_baseline.py`: basit, bilerek iyileştirilmeye açık bırakılmış denetleyici |
-| `ornekler/` | Çalıştırılabilir örnekler ve deney ortamı |
+| `dobot_twin/` | **İkizin kendisi.** `params.py` (bütün sayılar tek yerde) · `scene.py` (parametrelerden MuJoCo sahnesi) · `kinematics.py` (kol geometrisi) · `sim.py` (zaman adımı, kol hareketi, vakum, bant, kamera kusurları, olay kaydı) |
+| `cell/` | **Ortak arayüz.** `api.py`: denetleyicinin konuştuğu tek arayüz. `ros_cell.py`: aynı arayüzün gerçek hücre (ROS 2) karşılığı. `controller_baseline.py`: basit, geliştirilmeye açık denetleyici |
+| `ornekler/` | `ilk_bakis.py`, `izle.py`, `elle_kontrol.py`, `bolum_video.py`, `deney.py` |
 | `deneyler/` | Hazır deneylerin sonuçları (tablo + grafik + ham veri) |
-| `canli/` | **Canlı ikiz:** gerçek kameradan küpleri bulup RViz'de gösteren ROS 2 düğümü + donanımsız deneme için gerçek bir kamera karesi |
-| `ros/` | İkizin ROS 2 yüzü: gerçek sürücülerle aynı topic ve servisleri yayınlar |
-| `tests/` | Kinematik, kavrama, bant, kamera izdüşümü testleri |
-| `assets/meshes/` | Kol meshleri ([magician_ros2](https://github.com/jkaniuka/magician_ros2) DAE dosyalarından STL'e dönüştürüldü, MIT) |
+| `araclar/` | `stl_incele.py`: STL birimi, kapalılığı, ağırlık merkezi, atalet, MuJoCo parçası |
+| `canli/` | **Canlı ikiz:** gerçek kameradan küpleri bulup RViz'de gösteren ROS 2 düğümü. Donanımsız deneme: `python canli/kayittan_dene.py` |
+| `ros/` | İkizin ROS 2 yüzü: gerçek sürücülerle aynı topic ve servisler |
+| `tests/` | Kinematik, kavrama, bant, kamera testleri |
+| `belgeler/` | README görselleri; `gif_uret.py` hepsini yeniden üretir |
+| `assets/meshes/` | Kol meshleri ([magician_ros2](https://github.com/jkaniuka/magician_ros2) projesinden, MIT) |
 
-## Kendi projeniz için
-
-Yapay zeka asistanınıza şunu verin:
-
-> Bu depodaki `IKIZ_REHBERI.md` dosyasını baştan sona oku. Ben **[sistemim: ör. sabit kanatlı bir İHA]** için bir
-> dijital ikiz kurmak istiyorum. Cevaplamak istediğim soru: **[ör. CG kayması ve servo gecikmesi irtifa tutmayı
-> nasıl etkiler?]**. Elimdeki ölçümler: **[ör. ağırlık, kanat ölçüleri, uçuş kaydı]**. Rehberdeki adımları izleyerek
-> önce bana soruların, sonra bir plan, sonra çalışan en basit ikiz.
-
-Rehber, asistanın önce doğru soruları sormasını, uygun fizik motorunu seçmesini ve bu depodaki katman yapısını
-(parametreler → sahne → fizik → aktüatör → sensör → görev → ortak arayüz → deney → canlı ikiz) sizin sisteminize
-taşımasını sağlar.
+</details>
 
 ## Lisans
 
 Kod ve belgeler kamu malıdır ([The Unlicense](https://unlicense.org)): izin istemeden, isim vermeden, her amaçla
-kopyalayabilir, değiştirebilir, dağıtabilirsiniz. Tek istisna `assets/meshes/` altındaki kol meshleri:
+kullanabilir, değiştirebilir, dağıtabilirsiniz. Tek istisna `assets/meshes/` altındaki kol meshleridir:
 [magician_ros2](https://github.com/jkaniuka/magician_ros2) projesinden türetildiler ve onun MIT lisansı altında
-kalıyorlar (`assets/meshes/LICENSE-magician_ros2`).
+kalırlar (`assets/meshes/LICENSE-magician_ros2`).

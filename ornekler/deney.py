@@ -8,7 +8,7 @@
 --ayar biçimleri:
   grup.alan                TwinParams alanı (dobot_twin/params.py), ör. arm.cmd_latency, camera.depth_noise_at_1m,
                            parts.mass, conveyor.tilt_deg, timestep
-  sahne.kup_surtunme       MuJoCo modelinde küplerin sürtünme katsayısı (scene.py'de 1.0)
+  sahne.kup_surtunme       küp VE bant yüzeyinin sürtünme katsayısı (scene.py'de küp 1.0, bant 0.9)
   kalibrasyon.kamera_x_mm  gerçek kamera, denetleyicinin bildiği yerden x yönünde bu kadar kayık (el-göz hatası);
                            kamera_y_mm, kamera_z_mm, kamera_yaw_deg de var
   denetleyici.AD           cell/controller_baseline.py içindeki sabit, ör. denetleyici.BELT_SPEED
@@ -18,7 +18,6 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
-import math
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -49,7 +48,8 @@ def _uygula(ayar: str, deger: float):
         setattr(hedef, yol[-1], type(eski)(deger) if isinstance(eski, (int, float)) else deger)
     elif ayar == "sahne.kup_surtunme":
         def ikiz_ayar(tw):
-            for g in tw._part_geom:
+            # MuJoCo iki geomun sürtünmesinden BÜYÜK olanı kullanır: yalnız küpü değiştirmek bant (0,9) varken etkisizdir
+            for g in [*tw._part_geom, tw.m.geom("belt").id]:
                 tw.m.geom_friction[g][0] = deger
     elif kat == "kalibrasyon":
         from cell.api import perturb_camera
@@ -136,7 +136,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ayar")
     ap.add_argument("--degerler", nargs="+", type=float)
-    ap.add_argument("--tohum", type=int, default=3, help="kaç farklı rastgele senaryo (seed)")
+    ap.add_argument("--tohum", type=int, default=5, help="kaç farklı rastgele senaryo (seed)")
     ap.add_argument("--sure", type=float, default=80.0, help="bölüm süresi [s, simülasyon zamanı]")
     ap.add_argument("--kup", type=int, default=6)
     ap.add_argument("--is", dest="paralel", type=int, default=8, help="paralel süreç sayısı")

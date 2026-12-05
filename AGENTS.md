@@ -1,5 +1,11 @@
 # Yapay zeka asistanları için
 
 Bu depo, öğrencilerin kendi sistemleri için dijital ikiz kurarken örnek alacağı çalışan bir ikizdir.
-Herhangi bir işe başlamadan önce **[`IKIZ_REHBERI.md`](IKIZ_REHBERI.md)** dosyasını baştan sona oku ve
-0. bölümdeki çalışma kurallarına uy. Kurulum ve komutlar [`README.md`](README.md) dosyasında.
+Herhangi bir işe başlamadan önce iki dosyayı baştan sona oku:
+
+1. **[`IKIZ_REHBERI.md`](IKIZ_REHBERI.md)**: yöntem, katmanlar, tasarım kararları, gerçek-ikiz farkı dersleri.
+   0. bölümdeki çalışma kurallarına uy.
+2. **[`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md)**: fizik motorunu uçağa, drone'a ya da öğrencinin kendi STL'lerine
+   uyarlama ve **hangi kütüphanelerin kurulacağı**.
+
+Kurulum ve komutlar [`README.md`](README.md) dosyasında.

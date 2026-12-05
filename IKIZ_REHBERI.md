@@ -11,6 +11,9 @@
 
 ## 0. Asistana çalışma kuralları
 
+0. **Kapsamı söyle.** Bu yöntem **basit** dijital ikizler içindir. Sonuçlar yaklaşıktır. Daha doğru veri için
+   aynı katman yapısı JSBSim, FlightGear, Gazebo, PX4/ArduPilot SITL gibi araçlara taşınabilir. Bunu öğrenciye ilk
+   konuşmada açıkça anlat (ayrıntı: `FIZIK_UYARLAMA.md`, "Önce öğrenciye söyle" bölümü).
 1. **Önce sor, sonra kur.** Kod yazmadan önce öğrenciden şunları öğren (Bölüm 6, Adım 1):
    - Sistem ne? (uçak, drone, araç, kol, hat, bina, batarya…)
    - İkiz **hangi soruyu** cevaplayacak? "Her şeyi simüle et" bir soru değil. "CG 3 cm kayarsa irtifa tutma
@@ -102,33 +105,58 @@ Her karar bir **soruya göre** verildi. Sen de kendi ikizinde her kararın gerek
 
 ## 4. Neyi değiştirirsen ne olur? (deney sonuçları)
 
-Deneyler `python3 ornekler/deney.py --hazir` komutuyla üretilir (12 hazır deney, `deneyler/hazir.json`; tamamı ~30 dk). Şimdilik yalnız kalibrasyon deneyinin sonucu depoda, diğerlerini bu komutla kendin üret. Her değer 3 farklı senaryo × 6 küp × 80 sn
-simülasyon zamanı. Ayrıntılı tablolar ve grafikler `deneyler/` klasöründe, yorumlu özet
-[`deneyler/OZET.md`](deneyler/OZET.md) dosyasında.
+Deneyler `python3 ornekler/deney.py --hazir` komutuyla üretildi (12 hazır deney, `deneyler/hazir.json`,
+~45 dk). Her değer 5 farklı senaryo × 6 küp × 80 s simülasyon zamanı, yani 30 küp. 1-2 küplük (%3-7) fark
+gürültü düzeyindedir. Ayrıntılı tablolar, grafikler ve her deneyin yorumu [`deneyler/OZET.md`](deneyler/OZET.md)
+dosyasında.
 
 <!-- OZET_TABLO -->
 | Değiştirilen | Değerler → teslim % | Baskın kayıp (en kötü değerde) | Ders |
 |---|---|---|---|
-| `kalibrasyon.kamera_x_mm` | 0→100 · 2→94 · 4→100 · 6→100 · 8→11 · 12→0 | vakum tutmadı 30 | uçurum etkisi: eşiğe kadar belirti yok |
+| `kalibrasyon.kamera_x_mm` | 0→100 · 2→97 · 4→93 · 6→97 · 8→13 · 12→0 | vakum tutmadı 50 | uçurum: eşiğe kadar belirti yok |
+| `kalibrasyon.kamera_z_mm` | 0→100 · 3→97 · 6→0 · 10→0 · 15→0 | banttan düşen 18 | sessiz körlük: hata kolda değil algı eşiğinde |
+| `kalibrasyon.kamera_yaw_deg` | 0→100 · 0.5→97 · 1→97 · 2→83 · 3→0 | vakum tutmadı 50 | açı hatası uzaklıkla büyür |
+| `camera.depth_noise_at_1m` | 0.002→100 · 0.01→97 · 0.03→33 · 0.06→0 | banttan düşen 18 | gürültü önce algıyı bozar |
+| `denetleyici.BELT_SPEED` | 0.03→97 · 0.06→100 · 0.09→97 · 0.12→93 | düşürülen 2 | karar: hız kazancı, başarı kaybı yok |
+| `arm.cmd_latency` | 0.03→100 · 0.1→97 · 0.3→93 · 0.6→100 | ezilen 1, düşürülen 1 | dayanıklılık denetleyicinin tasarımından gelir |
+| `arm.joint_vel_dps` | 50→97 · 100→100 · 200→100 · 320→100 | düşürülen 1 | yalnız süre değişir |
+| `sahne.kup_surtunme` | 0.02→100 · 0.05→100 · 0.1→97 · 0.3→100 · 1→100 | — | 'dur ve yeniden ölç' fizik belirsizliğini sönümler |
+| `conveyor.tilt_deg` | 0→100 · 3→97 · 6→100 · 10→93 | düşürülen 2 | eşik fizikten hesaplanabilir: tan(eğim) < μ |
+| `arm.suction_radius` | 0.006→97 · 0.008→93 · 0.01→100 · 0.012→97 | düşürülen 1 | pay, hata gelene kadar görünmez |
+| `parts.mass` | 0.005→97 · 0.01→100 · 0.05→97 · 0.2→100 | yanlış kutu 1 | modellenmeyen etki görünmez |
+| `timestep` | 0.001→93 · 0.002→100 · 0.004→97 · 0.008→100 | düşürülen 2 | bu modelde 1-8 ms güvenli |
 <!-- /OZET_TABLO -->
 
 **Bu tablodan çıkan genel dersler** (her alana taşınır):
 
-1. **Uçurum etkileri vardır.** Birçok parametrede performans önce hiç değişmez, sonra bir eşikte birden çöker
-   (kalibrasyon hatası 6 mm'de sorun yok, 8 mm'de felaket). Tek bir noktada deneyip "sağlam" deme. **Tara.**
-2. **Modelin modellemediği şey sonucu değiştirmez.** Bu ikizde vakum ideal bir kaynak (weld kısıtı) olarak
-   modellendi, kuvvet sınırı yok. Küp kütlesini 40 kat artırmak tutuşu etkilemez
-   (`--ayar parts.mass --degerler 0.005 0.2` ile deneyin). Bu ikiz "vakum ağır küpü tutar mı?" sorusuna
-   **cevap veremez**. Bir parametreyi değiştirip etki görmüyorsan önce modelin o etkiyi içerip içermediğine bak.
-3. **Denetleyici kararları ile fiziksel parametreler farklı şeylerdir.** Bant hızı bir karar, sürtünme bir gerçek.
-   İkiz ikisini de taramana izin verir: önce fizik belirsizliğine karşı **sağlam** olan, sonra **hızlı** olan
-   kararı seç.
-4. **Değerlendirme kodu da yanılabilir.** Bu deneylerin ilk koşusunda kusursuz ayarlarda bile her 18 küpten
-   2-3'ü "ezildi" sayılıyordu ve bu sayı hangi parametre değişirse değişsin sabit kalıyordu. İnceleyince olayın,
-   vantuz küpü bıraktığı anda (küp vantuza birkaç mm gömülüyken) yanlışlıkla kaydedildiği görüldü. Hata düzeltildi
-   (`sim.py`, `_released_t`). Bütün ayarlarda değişmeyen bir hata sayısı görürsen önce ölçüm aracından şüphelen.
-5. **Zaman adımı bir fizik parametresidir.** Büyük adım simülasyonu hızlandırır ama temasları (ve uçakta hızlı
-   dinamikleri) bozar. Her yeni ikizde zaman adımını küçültüp sonucun değişmediğini göster.
+1. **Uçurum etkileri vardır.** Birçok parametrede performans önce hiç değişmez, sonra bir eşikte birden çöker:
+   kamera kalibrasyon hatası 6 mm'de %97, 8 mm'de %13; açı hatası 1°'de %97, 3°'de 0. Tek bir noktada deneyip
+   "sağlam" deme. **Tara.**
+2. **Hata gördüğün yerde olmayabilir.** Kamera 6 mm yukarı kayınca kol hiçbir küpü denemedi bile, hepsi banttan
+   düştü. Sorun kolda değil, algının yükseklik eşiğindeydi: küpler görünmez oldu. Kayıp türüne bak ("vakum
+   tutmadı" mı, "banttan düştü" mü?). Tür, arızanın hangi katmanda olduğunu söyler.
+3. **Denetleyicinin tasarımı dayanıklılık getirir.** Sürtünmeyi 0,02'ye indirince küp bant durduktan sonra 9 mm
+   kaydı. Komut gecikmesini 20 katına çıkarınca kol geç tepki verdi. İkisinde de teslim düşmedi, çünkü denetleyici
+   bandı durdurup küpün yerini **yeniden ölçüyor**. Aynı deneyler hareketli banttan alan bir denetleyicide çok farklı
+   çıkardı. Bir parametrenin "önemsiz" çıkması, o denetleyici için geçerlidir.
+4. **Modelin modellemediği şey sonucu değiştirmez.** Vakum ideal bir kaynak (weld kısıtı) olarak modellendi, kuvvet
+   sınırı yok. Küp kütlesini 40 kat artırmak hiçbir şeyi değiştirmedi. Bu ikiz "vakum ağır küpü tutar mı?"
+   sorusuna **cevap veremez**. Etki görmüyorsan önce modelin o etkiyi içerip içermediğine bak.
+5. **Motorun kurallarını bil.** Sürtünme deneyinin ilk sürümünde yalnız küpün sürtünmesi değiştirildi ve hiçbir
+   etki çıkmadı. MuJoCo, temas eden iki yüzeyin sürtünmesinden **büyüğünü** kullanır; bant 0,9'da kalmıştı. Bir
+   parametreyi değiştirdiğinde, fizik motorunun onu gerçekten kullandığını küçük bir ölçümle doğrula (burada: küpün
+   bant durduktan sonra ne kadar kaydığı).
+6. **Değerlendirme kodu da yanılabilir.** İlk koşuda kusursuz ayarlarda bile her 18 küpten 2-3'ü "ezildi"
+   sayılıyordu ve bu sayı hangi parametre değişirse değişsin sabit kalıyordu. Olay, vantuz küpü bıraktığı anda
+   yanlışlıkla kaydediliyordu (düzeltildi: `sim.py`, `_released_t`). Bütün ayarlarda değişmeyen bir hata sayısı
+   görürsen önce ölçüm aracından şüphelen.
+7. **Paylar etkileşir.** Vantuz yarıçapı tek başına önemsiz çıktı (6-12 mm), çünkü kalibrasyon doğruyken vantuz
+   küpün ortasına iniyor. Ama yarıçap büyüdükçe sızdırmazlık payı 9,5 mm'den 3,5 mm'ye daralıyor ve kalibrasyon
+   hatasına karşı dayanıklılık azalıyor. Tek tek zararsız iki parametre birlikte zararlı olabilir: önemli
+   çiftleri birlikte tara.
+8. **Zaman adımı bir fizik parametresidir.** Bu modelde 1-8 ms arası sonuç değişmedi, yani 2 ms güvenli. Her yeni
+   ikizde bu deneyi yap. Sonuç zaman adımına bağlıysa adım çok büyüktür (uçakta ve drone'da hızlı dinamikler
+   daha küçük adım ister).
 
 ---
 
@@ -166,6 +194,8 @@ yalnızca bir **umut**tur.
 - Modelin **dışında** kalanlar ve nedenleri (ör. "aeroelastisite yok, kanat rijit").
 
 ### Adım 2: Fizik motorunu seç
+
+Ayrıntılı tarif (uçak, drone, kendi STL'lerin, kurulacak kütüphaneler): [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md).
 
 | Sistem | Önerilen motor / araç | Neden |
 |---|---|---|
@@ -306,7 +336,7 @@ yapısını koru.
 
 ## 9. Öğrenci için hazır istem
 
-> Bu depodaki `IKIZ_REHBERI.md` dosyasını baştan sona oku ve depodaki ikizi bir kez çalıştır
+> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku ve depodaki ikizi bir kez çalıştır
 > (`python3 ornekler/ilk_bakis.py`, `python3 ornekler/deney.py --ayar conveyor.tilt_deg --degerler 0 6`).
 > Ben **[sistem]** için bir dijital ikiz kurmak istiyorum. Cevaplamak istediğim soru: **[soru]**. Elimdeki veriler:
 > **[ölçümler, kayıtlar, CAD, datasheet]**. Bilgisayarım: **[işletim sistemi, GPU, ROS var/yok]**.

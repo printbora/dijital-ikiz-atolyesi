@@ -3,4 +3,5 @@ numpy
 scipy              # canli/ (görüntü işleme)
 matplotlib
 imageio
+pillow             # görüntü kaydetme, elle kontrol paneli
 pytest

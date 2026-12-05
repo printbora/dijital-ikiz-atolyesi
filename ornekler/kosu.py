@@ -8,7 +8,8 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK))
-os.environ.setdefault("MUJOCO_GL", "egl")
+if sys.platform.startswith("linux"):                # Linux: ekransız GPU çizimi (Windows/macOS kendi varsayılanını kullanır)
+    os.environ.setdefault("MUJOCO_GL", "egl")
 
 from cell.api import SimCell, camera_extrinsic  # noqa: E402
 from dobot_twin.params import TwinParams  # noqa: E402

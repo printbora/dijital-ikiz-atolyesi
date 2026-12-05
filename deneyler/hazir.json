@@ -10,8 +10,8 @@
    12
   ],
   "ne": "Gerçek kamera, denetleyicinin kalibrasyonda bildiği yerden x yönünde kayık (el-göz kalibrasyon hatası).",
-  "yorum": "6 mm'ye kadar teslim %94-100, 8 mm'de %11, 12 mm'de 0. Kayma vantuzun küp yüzündeki sızdırmazlık penceresini (~5,5 mm) aşınca vantuz küpe değiyor ama tutamıyor (vakum tutmadı). Hata eşiğin altındayken hiçbir belirti yok: tek noktada denemek sağlamlığı göstermez.",
-  "ders": "uçurum etkisi: eşiğe kadar belirti yok"
+  "yorum": "6 mm'ye kadar teslim %93-100, 8 mm'de %13, 12 mm'de 0. Kayma, vantuzun küp yüzündeki sızdırmazlık penceresini (~5,5 mm) aşınca vantuz küpe değiyor ama tutamıyor (\"vakum tutmadı\"). Eşiğin altında hiçbir belirti yok.",
+  "ders": "uçurum: eşiğe kadar belirti yok"
  },
  {
   "ayar": "kalibrasyon.kamera_z_mm",
@@ -22,7 +22,9 @@
    10,
    15
   ],
-  "ne": "Kamera yükseklik hatası: algılanan küp tepesi yanlış yükseklikte -> vantuz ya havada kalır ya ezer."
+  "ne": "Kamera yükseklik hatası: algılanan küp tepesi yanlış yükseklikte -> vantuz ya havada kalır ya ezer.",
+  "yorum": "3 mm'de sorun yok, 6 mm'de teslim 0 ve bütün küpler banttan düşüyor. Kol hiç denemiyor bile: algılama, bant üstünde 21-33 mm yükseklikteki pikselleri küp sayıyor; kamera 6 mm kayınca küp tepeleri bu pencerenin dışına düşüyor ve kamera küpleri göremiyor.",
+  "ders": "sessiz körlük: hata kolda değil algı eşiğinde"
  },
  {
   "ayar": "kalibrasyon.kamera_yaw_deg",
@@ -33,7 +35,9 @@
    2,
    3
   ],
-  "ne": "Kameranın kendi ekseni etrafında küçük dönme hatası (açı hatası uzaklıkla büyür)."
+  "ne": "Kameranın kendi ekseni etrafında küçük dönme hatası (açı hatası uzaklıkla büyür).",
+  "yorum": "1°'ye kadar sorun yok, 2°'de %83, 3°'de 0. Açı hatası uzaklıkla büyür: 0,5 m'de 3° yaklaşık 26 mm kayma demektir.",
+  "ders": "açı hatası uzaklıkla büyür"
  },
  {
   "ayar": "camera.depth_noise_at_1m",
@@ -43,7 +47,9 @@
    0.03,
    0.06
   ],
-  "ne": "Derinlik sensörü gürültüsü (1 m'de RMS, z^2 ile büyür)."
+  "ne": "Derinlik sensörü gürültüsü (1 m'de RMS, z^2 ile büyür).",
+  "yorum": "Gerçek D435 düzeyi (0,002) ve 5 katı sorunsuz; 15 katında %33, 30 katında 0. Kayıplar çoğunlukla \"banttan düşen\": gürültü küp tepesini yükseklik penceresinden çıkarınca küp görülmüyor.",
+  "ders": "gürültü önce algıyı bozar"
  },
  {
   "ayar": "denetleyici.BELT_SPEED",
@@ -53,7 +59,9 @@
    0.09,
    0.12
   ],
-  "ne": "Bant hızı (denetleyici kararı): hız arttıkça küp daha çabuk gelir ama durma/kalkma kayması artar."
+  "ne": "Bant hızı (denetleyici kararı): hız arttıkça küp daha çabuk gelir ama durma/kalkma kayması artar.",
+  "yorum": "Hızlı bant ilk teslimi 14,0 s'den 9,2 s'ye indiriyor, başarı %93-100 arasında kalıyor (1-2 küplük fark gürültü düzeyinde). Dur-kalk denetleyici bant hızına dayanıklı.",
+  "ders": "karar: hız kazancı, başarı kaybı yok"
  },
  {
   "ayar": "arm.cmd_latency",
@@ -63,7 +71,9 @@
    0.3,
    0.6
   ],
-  "ne": "Komut gecikmesi (USB komutu -> hareketin başlaması)."
+  "ne": "Komut gecikmesi (USB komutu -> hareketin başlaması).",
+  "yorum": "0,6 s gecikme bile başarıyı düşürmüyor, yalnız ilk teslimi 10,8 s'den 13,6 s'ye geciktiriyor. Sebep denetleyicinin tasarımı: bant durunca hareket ediyor. Hareketli banttan alan bir denetleyicide bu deney çok farklı sonuç verirdi.",
+  "ders": "dayanıklılık denetleyicinin tasarımından gelir"
  },
  {
   "ayar": "arm.joint_vel_dps",
@@ -73,17 +83,22 @@
    200,
    320
   ],
-  "ne": "Kol eklem hızı tavanı (derece/s)."
+  "ne": "Kol eklem hızı tavanı (derece/s).",
+  "yorum": "Eklem hızı yalnız süreyi etkiliyor (50 °/s'de ilk teslim 13,8 s, 200 °/s'de 10,8 s). 200 üstü kazanç getirmiyor: hareketler kısa, ivme sınırı baskın.",
+  "ders": "yalnız süre değişir"
  },
  {
   "ayar": "sahne.kup_surtunme",
   "degerler": [
+   0.02,
+   0.05,
    0.1,
    0.3,
-   0.6,
    1.0
   ],
-  "ne": "Küp-bant/masa sürtünme katsayısı: kaygan küp bantla taşınmaz, kayar."
+  "ne": "Küp ve bant yüzeyinin sürtünme katsayısı (ikisi birlikte). Kaygan küp, bant hızlanıp yavaşlarken kayar.",
+  "yorum": "Sürtünme 0,02'ye inince küp bant durduktan sonra 9 mm kayıyor, ama teslim düşmüyor: denetleyici bandı durdurup 0,4 s bekliyor ve küpün yerini YENİDEN ölçüyor. İlk koşuda yalnız küpün sürtünmesi değiştirilmişti ve hiçbir etki görülmedi, çünkü MuJoCo temas eden iki yüzeyin sürtünmesinden büyüğünü kullanır (bant 0,9 kalmıştı).",
+  "ders": "'dur ve yeniden ölç' fizik belirsizliğini sönümler"
  },
  {
   "ayar": "conveyor.tilt_deg",
@@ -93,7 +108,9 @@
    6,
    10
   ],
-  "ne": "Bantın kendi ekseni etrafında yana eğikliği."
+  "ne": "Bantın kendi ekseni etrafında yana eğikliği.",
+  "yorum": "10°'ye kadar başarı %93-100. tan(10°) = 0,18, küp-bant sürtünmesinden (0,9) çok küçük: küp yana kaymaz. Kayma ancak sürtünme bu değerin altına inince başlar.",
+  "ders": "eşik fizikten hesaplanabilir: tan(eğim) < μ"
  },
  {
   "ayar": "arm.suction_radius",
@@ -103,7 +120,9 @@
    0.01,
    0.012
   ],
-  "ne": "Vantuz yarıçapı: büyük vantuz küp yüzünde daha az hata payı bırakır (sızdırmazlık penceresi)."
+  "ne": "Vantuz yarıçapı: büyük vantuz küp yüzünde daha az hata payı bırakır (sızdırmazlık penceresi).",
+  "yorum": "Vantuz yarıçapı 6-12 mm arasında fark yok. Sızdırmazlık payı 9,5 mm'den 3,5 mm'ye daralıyor ama kalibrasyon doğruyken vantuz küpün ortasına bu payın içinde iniyor. Pay, ancak başka bir hatayla (ör. kalibrasyon) birleşince önem kazanır.",
+  "ders": "pay, hata gelene kadar görünmez"
  },
  {
   "ayar": "parts.mass",
@@ -113,7 +132,9 @@
    0.05,
    0.2
   ],
-  "ne": "Küp kütlesi. Bu ikizde vakum ideal bir kaynak (weld) olduğu için kütle tutuşu ETKİLEMEZ: modelin modellemediği şey sonucu değiştirmez."
+  "ne": "Küp kütlesi. Bu ikizde vakum ideal bir kaynak (weld) olduğu için kütle tutuşu ETKİLEMEZ: modelin modellemediği şey sonucu değiştirmez.",
+  "yorum": "Kütleyi 40 kat değiştirmek hiçbir şeyi değiştirmiyor (farklar gürültü düzeyinde). Vakum ideal kaynak (weld) olarak modellendi, kuvvet sınırı yok. Bu ikiz \"vakum ağır küpü tutar mı?\" sorusuna CEVAP VEREMEZ.",
+  "ders": "modellenmeyen etki görünmez"
  },
  {
   "ayar": "timestep",
@@ -123,6 +144,8 @@
    0.004,
    0.008
   ],
-  "ne": "Fizik motorunun zaman adımı [s]: küçük adım = doğru ama yavaş; büyük adım = hızlı ama temaslar bozulur."
+  "ne": "Fizik motorunun zaman adımı [s]: küçük adım = doğru ama yavaş; büyük adım = hızlı ama temaslar bozulur.",
+  "yorum": "1-8 ms arasında sonuç değişmiyor. Bu model için 2 ms güvenli; 8 ms'de de bozulma yok. Her yeni ikizde bu deneyi yap: sonuç zaman adımına bağlıysa adım çok büyüktür.",
+  "ders": "bu modelde 1-8 ms güvenli"
  }
 ]
