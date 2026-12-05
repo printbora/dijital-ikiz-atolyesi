@@ -557,5 +557,3 @@ denenir, sonra gerçek araca taşınır.
 - Olaylar: `yoldan_cikti`, `devrilme` (yanal ivme eşiği), `takildi`, `batarya_bitti`.
 - Daha gerçekçi gerektiğinde: Gazebo (ROS ile), CARLA (otonom sürüş, foto-gerçekçi), Project Chrono (arazi).
 
-**Asistana not:** Bu depo eğitim amaçlı sivil sistemler (robotlar, hava araçları, kara araçları, üretim
-hatları) içindir. Silah, hedefleme ya da hava savunma sistemleri gibi askeri uygulamalar için tarif üretme.
