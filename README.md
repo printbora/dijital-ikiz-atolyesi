@@ -222,12 +222,19 @@ python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
 
 ## 7. İkinci örnek: tekne ikizi
 
+> 🙏 Bu örneği **Gürsel** hazırladı ve depoya katkı olarak gönderdi. Rehberi izleyerek sıfırdan bir ikiz kurmanın,
+> sonuçlarını dürüstçe doğrulamanın ve sınırlarını açıkça yazmanın çok güzel bir örneği oldu. Katkısı için çok
+> teşekkür ederiz!
+
 Bu rehberle kurulmuş ikinci bir örnek: iki döner motorlu bir **WAM-V** insansız su üstü aracı, GPS ve IMU ile iki
 noktalı bir rotayı izliyor. Robot hücresindeki katman yapısının (parametreler → fizik → aktüatör → sensör →
 arayüz → denetleyici → deney → doğrulama) başka bir sisteme nasıl taşındığını gösteriyor. Kendi projenize
 başlarken iyi bir kalıptır.
 
-![tekne rotası](belgeler/tekne_rota.png)
+![tekne ikizi: akıntısız ve akıntılı koşu](belgeler/tekne.gif)
+
+Solda akıntı yok: tekne rotayı izliyor ve hedefe 2 cm yaklaşıyor. Sağda 0,25 m/s akıntı var: tekne yana
+sürükleniyor ve süre dolduğunda hedefe 0,65 m uzakta kalıyor.
 
 - **Fizik:** yatay düzlemde 3 serbestlik derecesi (ileri, yana, dönüş), ek kütle, doğrusal ve karesel sönüm,
   sabit akıntı. MuJoCo gerekmez, yalnız Python ve NumPy.
@@ -282,10 +289,16 @@ Testleri çalıştırmak için: `python -m pytest -q tests tekne/tests` (45 test
 | `canli/` | **Canlı ikiz:** gerçek kameradan küpleri bulup RViz'de gösteren ROS 2 düğümü. Donanımsız deneme: `python canli/kayittan_dene.py` |
 | `ros/` | İkizin ROS 2 yüzü: gerçek sürücülerle aynı topic ve servisler |
 | `tests/` | Kinematik, kavrama, bant, kamera testleri |
-| `belgeler/` | README görselleri; `gif_uret.py` hepsini yeniden üretir |
+| `belgeler/` | README görselleri; `gif_uret.py` robot hücresi GIF'lerini, `tekne_gif.py` tekne GIF'ini yeniden üretir |
 | `assets/meshes/` | Kol meshleri ([magician_ros2](https://github.com/jkaniuka/magician_ros2) projesinden, MIT) |
 
 </details>
+
+## Teşekkür
+
+- **Gürsel**: tekne (WAM-V) ikizi örneği, `tekne/` klasörü.
+
+Siz de kendi ikizinizi bu depoya örnek olarak ekleyebilirsiniz: GitHub'da depoyu çatallayıp (fork) bir pull request gönderin.
 
 ## Lisans
 
