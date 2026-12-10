@@ -2,13 +2,11 @@
 
 **Çalışan simülasyon ortamları ve kendi ortamınızı kurma rehberi**
 
-Bir sistemin bilgisayardaki, gerçeğe benzeyecek şekilde kurulmuş kopyasına **dijital ikiz** denir. Bu atölyede
-gerçek sistemlerden yola çıkılarak kurulmuş simülasyon ortamları var. Hepsi aynı yöntemle yapıldı:
+Bir sistemin bilgisayardaki, gerçeğe benzeyecek şekilde kurulmuş kopyasına **dijital ikiz** denir. Bu atölyede gerçek sistemlerden yola çıkılarak kurulmuş simülasyon ortamları var. Hepsi aynı yöntemle yapıldı:
 
 - ortamları kurup çalıştırabilirsiniz,
 - bir parametreyi değiştirip ne olduğunu görebilirsiniz,
-- sonra yapay zeka asistanınızla **kendi sisteminizin** (drone, uçak, kara aracı, robot, tekne…) ortamını
-  kurabilirsiniz.
+- sonra yapay zeka asistanınızla **kendi sisteminizin** (drone, uçak, kara aracı, robot, tekne…) ortamını kurabilirsiniz.
 
 <table>
   <tr>
@@ -34,10 +32,8 @@ gerçek sistemlerden yola çıkılarak kurulmuş simülasyon ortamları var. Hep
 **Bu sayfada üç şey yapacaksınız:**
 
 1. Atölyeyi kendi bilgisayarınızda **kurup çalıştıracaksınız** (yaklaşık 10 dakika).
-2. Ortamları **deneyeceksiniz**: robot kolu düğmelerle kendiniz süreceksiniz (bölüm 2-5), teknenin akıntıda nasıl
-   sürüklendiğini göreceksiniz (bölüm 6).
-3. Yapay zeka asistanınızla **kendi simülasyon ortamınızı** kuracaksınız (bölüm 7). Örneğin motor KV'si ya da kanat
-   açıklığı değişince ne olduğunu görecek, Pixhawk PID ayarını simülasyonda yapacaksınız.
+2. Ortamları **deneyeceksiniz**: robot kolu düğmelerle kendiniz süreceksiniz (bölüm 2-5), teknenin akıntıda nasıl sürüklendiğini göreceksiniz (bölüm 6).
+3. Yapay zeka asistanınızla **kendi simülasyon ortamınızı** kuracaksınız (bölüm 7). Örneğin motor KV'si ya da kanat açıklığı değişince ne olduğunu görecek, Pixhawk PID ayarını simülasyonda yapacaksınız.
 
 ---
 
@@ -48,10 +44,8 @@ Ekran kartı gerekmez. Ubuntu 22.04'te sınandı. Windows ve macOS'te de çalı�
 ### Adım 1: Python ve Git'i kurun
 
 **Windows**
-1. [python.org/downloads](https://www.python.org/downloads/) adresinden Python 3.10 ya da üstünü indirin.
-   Kurulumun ilk ekranında **"Add python.exe to PATH"** kutusunu işaretleyin.
-2. [git-scm.com](https://git-scm.com/download/win) adresinden Git'i kurun. Bu adım isteğe bağlıdır, Adım 2'de ZIP
-   ile de indirebilirsiniz.
+1. [python.org/downloads](https://www.python.org/downloads/) adresinden Python 3.10 ya da üstünü indirin. Kurulumun ilk ekranında **"Add python.exe to PATH"** kutusunu işaretleyin.
+2. [git-scm.com](https://git-scm.com/download/win) adresinden Git'i kurun. Bu adım isteğe bağlıdır, Adım 2'de ZIP ile de indirebilirsiniz.
 
 **Ubuntu / Debian**
 ```bash
@@ -95,8 +89,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Satırın başında `(.venv)` görünüyorsa sanal ortam etkindir. Terminali her yeniden açtığınızda yalnız ikinci satırı
-(`activate`) tekrar çalıştırın.
+Satırın başında `(.venv)` görünüyorsa sanal ortam etkindir. Terminali her yeniden açtığınızda yalnız ikinci satırı (`activate`) tekrar çalıştırın.
 
 ### Adım 5: Çalıştığını görün
 
@@ -114,8 +107,7 @@ küpler (gerçek konum, yalnız değerlendirme için):
 kaydedildi: ilk_bakis_derinlik.png ilk_bakis_genel.png ilk_bakis_kamera.png
 ```
 
-`cikti/` klasöründe sahnenin üç resmi oluşur: genel görünüm, robot kamerasının gördüğü ve derinlik görüntüsü.
-Hata alırsanız sayfanın sonundaki **Sorun giderme** tablosuna bakın.
+`cikti/` klasöründe sahnenin üç resmi oluşur: genel görünüm, robot kamerasının gördüğü ve derinlik görüntüsü. Hata alırsanız sayfanın sonundaki **Sorun giderme** tablosuna bakın.
 
 ---
 
@@ -138,8 +130,7 @@ Bir MuJoCo penceresi açılır. Hazır denetleyici 6 küpü sırayla alıp kutul
 python ornekler/elle_kontrol.py
 ```
 
-İki pencere açılır: 3B görünüm ve kumanda paneli. Panel, kolu yönetmenizi ve **sensörlerin o an ne gördüğünü**
-izlemenizi sağlar.
+İki pencere açılır: 3B görünüm ve kumanda paneli. Panel, kolu yönetmenizi ve **sensörlerin o an ne gördüğünü** izlemenizi sağlar.
 
 | Ne | Düğme | Klavye (panel seçiliyken) |
 |---|---|---|
@@ -160,8 +151,7 @@ izlemenizi sağlar.
 5. **vakum AÇ**. Panelde "tuttu" olayı görünür.
 6. Adımı **25** yapıp z▲ ile kaldırın. Küpü kırmızı kutunun üstüne götürüp vakumu kapatın. Panelde "TESLİM" yazar.
 
-Fazla inerseniz **"EZDİ"**, küpün ortasını kaçırırsanız **"vakum tutmadı"** yazar ve nedeni gösterilir. Kolun
-ulaşamayacağı bir yer isterseniz komut reddedilir ve nedeni alttaki kırmızı satırda görünür.
+Fazla inerseniz **"EZDİ"**, küpün ortasını kaçırırsanız **"vakum tutmadı"** yazar ve nedeni gösterilir. Kolun ulaşamayacağı bir yer isterseniz komut reddedilir ve nedeni alttaki kırmızı satırda görünür.
 
 ---
 
@@ -180,9 +170,7 @@ Kolu yöneten program (denetleyici) **yalnızca** şunları görür:
 | Kol durumu | hareket ediyor mu, bir komut reddedildiyse nedeni |
 | Vakum ve bant | verilen komutlar ve bandın hızı |
 
-**Vakum basıncı sensörü yoktur.** Kol, küpü tutup tutmadığını ancak kameraya bakarak anlar. Simülasyon küplerin
-gerçek yerini bilir; panelin "YER GERÇEĞİ" kutusu bunu gösterir. Ama bu bilgi denetleyiciye **verilmez**, yalnız
-karşılaştırma içindir.
+**Vakum basıncı sensörü yoktur.** Kol, küpü tutup tutmadığını ancak kameraya bakarak anlar. Simülasyon küplerin gerçek yerini bilir; panelin "YER GERÇEĞİ" kutusu bunu gösterir. Ama bu bilgi denetleyiciye **verilmez**, yalnız karşılaştırma içindir.
 
 ---
 
@@ -190,8 +178,7 @@ karşılaştırma içindir.
 
 ![kalibrasyon hatası deneyi](belgeler/deney_kalibrasyon.gif)
 
-Soldaki kamera doğru yerde, sağdakinin yeri 8 mm kaymış. Kol küpün yanına iniyor ve vakum tutmuyor. Bunu kendiniz
-deneyin:
+Soldaki kamera doğru yerde, sağdakinin yeri 8 mm kaymış. Kol küpün yanına iniyor ve vakum tutmuyor. Bunu kendiniz deneyin:
 
 ```bash
 python ornekler/deney.py --ayar kalibrasyon.kamera_x_mm --degerler 0 4 8 12
@@ -216,25 +203,17 @@ Hazır deneylerin sonuçları ve yorumları: [`deneyler/OZET.md`](deneyler/OZET.
 
 ## 6. Tekne: akıntıda rota takibi
 
-> 🙏 Bu örneği **Gürsel** ([@gurselturkeri](https://github.com/gurselturkeri)) hazırladı ve depoya katkı olarak gönderdi. Rehberi izleyerek sıfırdan bir ikiz kurmanın,
-> sonuçlarını dürüstçe doğrulamanın ve sınırlarını açıkça yazmanın çok güzel bir örneği oldu. Katkısı için çok
-> teşekkür ederiz!
+> 🙏 Tekne örneğini hazırlayıp atölyeye eklediği ve sistemi test ettiği için **Gürsel**'e ([@gurselturkeri](https://github.com/gurselturkeri)) teşekkür ederiz!
 
-Atölyenin ikinci ortamı, rehberi izleyerek kurulmuş bir öğrenci katkısı: iki döner motorlu bir **WAM-V** insansız su üstü aracı, GPS ve IMU ile iki
-noktalı bir rotayı izliyor. Robot hücresindeki katman yapısının (parametreler → fizik → aktüatör → sensör →
-arayüz → denetleyici → deney → doğrulama) başka bir sisteme nasıl taşındığını gösteriyor. Kendi projenize
-başlarken iyi bir kalıptır.
+Atölyenin ikinci ortamı, rehberi izleyerek kurulmuş bir katkı: iki döner motorlu bir **WAM-V** insansız su üstü aracı, GPS ve IMU ile iki noktalı bir rotayı izliyor. Robot hücresindeki katman yapısının (parametreler → fizik → aktüatör → sensör → arayüz → denetleyici → deney → doğrulama) başka bir sisteme nasıl taşındığını gösteriyor. Kendi projenize başlarken iyi bir kalıptır.
 
 ![tekne ikizi: akıntısız ve akıntılı koşu](belgeler/tekne.gif)
 
-Solda akıntı yok: tekne rotayı izliyor ve hedefe 2 cm yaklaşıyor. Sağda 0,25 m/s akıntı var: tekne yana
-sürükleniyor ve süre dolduğunda hedefe 0,65 m uzakta kalıyor.
+Solda akıntı yok: tekne rotayı izliyor ve hedefe 2 cm yaklaşıyor. Sağda 0,25 m/s akıntı var: tekne yana sürükleniyor ve süre dolduğunda hedefe 0,65 m uzakta kalıyor.
 
-- **Fizik:** yatay düzlemde 3 serbestlik derecesi (ileri, yana, dönüş), ek kütle, doğrusal ve karesel sönüm,
-  sabit akıntı. MuJoCo gerekmez, yalnız Python ve NumPy.
+- **Fizik:** yatay düzlemde 3 serbestlik derecesi (ileri, yana, dönüş), ek kütle, doğrusal ve karesel sönüm, sabit akıntı. MuJoCo gerekmez, yalnız Python ve NumPy.
 - **Denetleyici:** PID ve ileri besleme, iki motora itki dağıtımı. Denetleyici yalnız GPS ve IMU ölçümünü görür.
-- **Doğrulama:** sonuçlar ayrıntılı tekne simülatörü VRX'in kayıtlarıyla karşılaştırılıyor. İleri hareket
-  %3-6, dönüş %15 farkla tutuyor.
+- **Doğrulama:** sonuçlar ayrıntılı tekne simülatörü VRX'in kayıtlarıyla karşılaştırılıyor. İleri hareket %3-6, dönüş %15 farkla tutuyor.
 
 Komutlar, Adım 4'teki sanal ortam etkinken depo klasöründen çalıştırılır:
 
@@ -246,9 +225,7 @@ python -m tekne.dogrulama                                                       
 python -m pytest -q tekne/tests                                                 # 35 test
 ```
 
-Taranabilecek diğer ayarlar: `sensors.gps_pos_sigma` (GPS gürültüsü), `thrusters.max_thrust` (motor gücü). Sonuçlar
-ve modelin sınırları: [`tekne/README.md`](tekne/README.md). Akıntıda neden başarısız olduğu da orada:
-denetleyicinin akıntıyı karşılayan bir ileri beslemesi yok. Bunu eklemek iyi bir alıştırma.
+Taranabilecek diğer ayarlar: `sensors.gps_pos_sigma` (GPS gürültüsü), `thrusters.max_thrust` (motor gücü). Sonuçlar ve modelin sınırları: [`tekne/README.md`](tekne/README.md). Akıntıda neden başarısız olduğu da orada: denetleyicinin akıntıyı karşılayan bir ileri beslemesi yok. Bunu eklemek iyi bir alıştırma.
 
 ---
 
@@ -258,36 +235,21 @@ denetleyicinin akıntıyı karşılayan bir ileri beslemesi yok. Bunu eklemek iy
 
 Bu depo yapay zeka asistanlarının okuması için yazılmış iki rehber içerir:
 
-- [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md): dijital ikizin katmanları, tasarım kararları ve gerçek sistemle ikiz
-  arasındaki farktan çıkan dersler.
-- [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md): fizik motorunu uçağa, drone'a, kara aracına ya da kendi STL
-  dosyalarınıza uyarlama, hangi programların kurulacağı ve hazır tarifler (motor KV'si, kanat açıklığı ve havada
-  kalma süresi, Pixhawk PID ayarı, kara aracı).
+- [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md): dijital ikizin katmanları, tasarım kararları ve gerçek sistemle ikiz arasındaki farktan çıkan dersler.
+- [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md): fizik motorunu uçağa, drone'a, kara aracına ya da kendi STL dosyalarınıza uyarlama, hangi programların kurulacağı ve hazır tarifler (motor KV'si, kanat açıklığı ve havada kalma süresi, Pixhawk PID ayarı, kara aracı).
 
-Claude, ChatGPT, Copilot, Cursor gibi bir asistana bu depoyu verin ve şunu yazın. Köşeli parantezleri kendi
-bilgilerinizle doldurun:
+Claude, ChatGPT, Copilot, Cursor gibi bir asistana bu depoyu verin ve şunu yazın. Köşeli parantezleri kendi bilgilerinizle doldurun:
 
-> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku. Kendi simülasyonumu nasıl
-> yapacağımı öğrenmek istiyorum. Sistemim: **[ör. 4 rotorlu drone / sabit kanatlı model uçak / tekerlekli robot]**.
-> Simülasyonda görmek istediklerim: **[ör. motor KV'sini değiştirince uçuş süresi ve akım nasıl değişir · kanat
-> açıklığını değiştirince ne kadar havada kalır · Pixhawk PID ayarlarını simülasyonda nasıl yaparım]**.
-> Elimdeki veriler: **[ör. STL dosyaları, tartılmış ağırlık, motor/pervane/batarya bilgisi, uçuş kaydı]**.
-> Bilgisayarım: **[Windows / Ubuntu / macOS]**. Önce bana eksik bilgiler için sorular sor, sonra bir plan yaz,
-> sonra çalışan en basit simülasyonu kur ve istediğim parametreyi tarayıp sonucu tabloyla göster.
+> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku. Kendi simülasyonumu nasıl yapacağımı öğrenmek istiyorum. Sistemim: **[ör. 4 rotorlu drone / sabit kanatlı model uçak / tekerlekli robot]**. Simülasyonda görmek istediklerim: **[ör. motor KV'sini değiştirince uçuş süresi ve akım nasıl değişir · kanat açıklığını değiştirince ne kadar havada kalır · Pixhawk PID ayarlarını simülasyonda nasıl yaparım]**. Elimdeki veriler: **[ör. STL dosyaları, tartılmış ağırlık, motor/pervane/batarya bilgisi, uçuş kaydı]**. Bilgisayarım: **[Windows / Ubuntu / macOS]**. Önce bana eksik bilgiler için sorular sor, sonra bir plan yaz, sonra çalışan en basit simülasyonu kur ve istediğim parametreyi tarayıp sonucu tabloyla göster.
 
-STL dosyalarınız varsa önce şunu çalıştırın. Dosyanın birimini, boyutlarını, ağırlık merkezini ve ataletini
-gösterir:
+STL dosyalarınız varsa önce şunu çalıştırın. Dosyanın birimini, boyutlarını, ağırlık merkezini ve ataletini gösterir:
 ```bash
 python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
 ```
 
-> **Not:** Bu yöntem **basit** dijital ikizler içindir: hızlı kurulur, her şeyi görülebilir, sonuçları yaklaşıktır.
-> Daha gerçekçi sonuç gerektiğinde aynı yapı **JSBSim** (uçuş dinamiği), **FlightGear** (uçuş görüntüsü ve arazi),
-> **Gazebo** (robot ve sensör simülasyonu) ya da **PX4/ArduPilot SITL** (gerçek otopilot yazılımı) ile kurulabilir.
-> Asistanınız bunu size `FIZIK_UYARLAMA.md` üzerinden anlatacaktır.
+> **Not:** Bu yöntem **basit** dijital ikizler içindir: hızlı kurulur, her şeyi görülebilir, sonuçları yaklaşıktır. Daha gerçekçi sonuç gerektiğinde aynı yapı **JSBSim** (uçuş dinamiği), **FlightGear** (uçuş görüntüsü ve arazi), **Gazebo** (robot ve sensör simülasyonu) ya da **PX4/ArduPilot SITL** (gerçek otopilot yazılımı) ile kurulabilir. Asistanınız bunu size `FIZIK_UYARLAMA.md` üzerinden anlatacaktır.
 
-**Ortamınızı atölyeye ekleyin:** çalışan bir ortam kurduysanız GitHub'da depoyu çatallayıp (fork) bir pull request
-gönderin. Tekne ortamı da böyle bir katkıyla atölyeye girdi.
+**Ortamınızı atölyeye ekleyin:** çalışan bir ortam kurduysanız GitHub'da depoyu çatallayıp (fork) bir pull request gönderin. Tekne ortamı da bir katkı olarak böyle eklendi.
 
 ---
 
@@ -329,13 +291,10 @@ Testleri çalıştırmak için: `python -m pytest -q tests tekne/tests` (45 test
 
 ## Teşekkür
 
-- **Gürsel** ([@gurselturkeri](https://github.com/gurselturkeri)): tekne (WAM-V) ikizi örneği, `tekne/` klasörü.
+- **Gürsel** ([@gurselturkeri](https://github.com/gurselturkeri)): tekne ortamı (`tekne/`) ve sistemin testi.
 
 Siz de kendi ortamınızı atölyeye ekleyebilirsiniz (bölüm 7).
 
 ## Lisans
 
-Kod ve belgeler kamu malıdır ([The Unlicense](https://unlicense.org)): izin istemeden, isim vermeden, her amaçla
-kullanabilir, değiştirebilir, dağıtabilirsiniz. Tek istisna `assets/meshes/` altındaki kol meshleridir:
-[magician_ros2](https://github.com/jkaniuka/magician_ros2) projesinden türetildiler ve onun MIT lisansı altında
-kalırlar (`assets/meshes/LICENSE-magician_ros2`).
+Kod ve belgeler kamu malıdır ([The Unlicense](https://unlicense.org)): izin istemeden, isim vermeden, her amaçla kullanabilir, değiştirebilir, dağıtabilirsiniz. Tek istisna `assets/meshes/` altındaki kol meshleridir: [magician_ros2](https://github.com/jkaniuka/magician_ros2) projesinden türetildiler ve onun MIT lisansı altında kalırlar (`assets/meshes/LICENSE-magician_ros2`).
