@@ -138,7 +138,7 @@ Fizik motoru, sistemin **baskın fiziğine** göre seçilir. Görsel güzellik i
 | VTOL / hibrit | ikisinin birleşimi, geçiş rejimi | ArduPilot/PX4 SITL | kendi modeli: rotor (MuJoCo) + kanat kuvveti (bölüm 3.2 formülleri) | aynı |
 | Robot kol, mekanizma, tutucu | eklemler, temas, sürtünme | **MuJoCo** (bu depo) | PyBullet, Drake, Isaac Sim | doğrudan |
 | Kara aracı, mobil robot | lastik/zemin teması, süspansiyon | MuJoCo (düz zemin) ya da kinematik bisiklet modeli | Project Chrono (arazi), CARLA, Gazebo | aynı |
-| Su üstü / su altı | kaldırma, hidrodinamik sürükleme | kendi 6-SD + katsayılar | Stonefish, Gazebo eklentileri | aynı |
+| Su üstü / su altı | kaldırma, hidrodinamik sürükleme | kendi 3-SD/6-SD + katsayılar (**çalışan örnek: `tekne/`**) | Stonefish, Gazebo + VRX | `tekne/` klasörünün tamamı |
 
 **Kurallar:**
 - Soruyu cevaplayan **en basit** modeli seç. Kalkış performansı sorulmuyorsa iniş takımı temas modeli kurma.
