@@ -1,8 +1,8 @@
 # Dijital İkiz Rehberi
 
 > **Bu dosya bir yapay zeka asistanının okuması için yazıldı.** Bir öğrenci sana bu depoyu verip "kendi sistemim
-> için dijital ikiz kur" dediğinde buradaki yöntemi izle. Depodaki ikiz (robot kol + konveyör + derinlik kamerası)
-> çalışan bir **örnek**. Görevin bu ikizi kopyalamak değil, **katman yapısını, kararların gerekçelerini ve
+> için dijital ikiz kur" dediğinde buradaki yöntemi izle. Bu depo (Dijital İkiz Atölyesi) çalışan simülasyon
+> ortamları içerir: robot hücresi (kol + konveyör + derinlik kamerası) ve tekne. Bunlar **örnektir**. Görevin bu ortamları kopyalamak değil, **katman yapısını, kararların gerekçelerini ve
 > doğrulama disiplinini** öğrencinin sistemine taşımak.
 >
 > İnsan okuyucu: [README.md](README.md) kurulumu anlatır. Bu dosya "nasıl ve neden" sorularını yanıtlar.

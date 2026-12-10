@@ -1,28 +1,43 @@
-# Dijital İkiz: Robot Kol + Konveyör Bant + Derinlik Kamerası
+# Dijital İkiz Atölyesi
 
-Gerçek bir robot hücresinin bilgisayardaki kopyası. Kol, kameradan bant üzerindeki küpleri buluyor, vakumla alıyor ve
-rengine göre kutulara bırakıyor. Hepsi **MuJoCo** fizik motorunda, Python ile çalışıyor.
+**Çalışan simülasyon ortamları ve kendi ortamınızı kurma rehberi**
+
+Bir sistemin bilgisayardaki, gerçeğe benzeyecek şekilde kurulmuş kopyasına **dijital ikiz** denir. Bu atölyede
+gerçek sistemlerden yola çıkılarak kurulmuş simülasyon ortamları var. Hepsi aynı yöntemle yapıldı:
+
+- ortamları kurup çalıştırabilirsiniz,
+- bir parametreyi değiştirip ne olduğunu görebilirsiniz,
+- sonra yapay zeka asistanınızla **kendi sisteminizin** (drone, uçak, kara aracı, robot, tekne…) ortamını
+  kurabilirsiniz.
 
 <table>
   <tr>
     <td align="center">
-      <img src="belgeler/bolum.gif" width="340" alt="robot hücresi ikizi"><br>
-      <sub><b>Robot hücresi ikizi</b> (bu sayfadaki ana örnek)</sub>
+      <img src="belgeler/bolum.gif" width="340" alt="robot hücresi"><br>
+      <sub><b>Robot hücresi</b>: kol, konveyör, derinlik kamerası (MuJoCo)</sub>
     </td>
     <td align="center">
-      <a href="#tekne-ikizi"><img src="belgeler/tekne.gif" width="520" alt="tekne ikizi"></a><br>
-      <sub><b>Tekne ikizi</b> (bölüm 7) · Made by <a href="https://github.com/gurselturkeri">@gurselturkeri</a></sub>
+      <a href="#tekne-ikizi"><img src="belgeler/tekne.gif" width="520" alt="tekne"></a><br>
+      <sub><b>Tekne</b>: akıntıda rota takibi (saf Python) · Made by <a href="https://github.com/gurselturkeri">@gurselturkeri</a></sub>
     </td>
   </tr>
 </table>
 
+### Atölyedeki ortamlar
+
+| Ortam | Ne simüle ediyor | Fizik | Klasör | Hazırlayan |
+|---|---|---|---|---|
+| **Robot hücresi** | FabLab'daki Dobot Magician kol, konveyör bant ve derinlik kamerası: kol, kameradan küpleri bulup rengine göre kutulara ayırıyor | MuJoCo | `dobot_twin/`, `cell/`, `ornekler/` | FabLab |
+| **Tekne** | iki motorlu WAM-V insansız su üstü aracı: GPS ve IMU ile rota takibi, akıntı | saf Python | `tekne/` | [@gurselturkeri](https://github.com/gurselturkeri) |
+| **Sizin ortamınız** | drone, uçak, kara aracı, robot… | size uygun olan | | [bölüm 7](#kendi-ortaminiz) |
+
 **Bu sayfada üç şey yapacaksınız:**
 
-1. Simülasyonu kendi bilgisayarınızda **kurup çalıştıracaksınız** (yaklaşık 10 dakika).
-2. Kolu **düğmelerle kendiniz süreceksiniz** ve sensörlerin ne gördüğünü izleyeceksiniz. İkinci örnek olarak
-   bir **tekne ikizini** de deneyebilirsiniz (bölüm 7).
-3. Yapay zeka asistanınızla **kendi sisteminizin** (drone, uçak, kara aracı, robot…) simülasyonunu kuracaksınız:
-   ör. motor KV'si ya da kanat açıklığı değişince ne olur, Pixhawk PID ayarı nasıl yapılır.
+1. Atölyeyi kendi bilgisayarınızda **kurup çalıştıracaksınız** (yaklaşık 10 dakika).
+2. Ortamları **deneyeceksiniz**: robot kolu düğmelerle kendiniz süreceksiniz (bölüm 2-5), teknenin akıntıda nasıl
+   sürüklendiğini göreceksiniz (bölüm 6).
+3. Yapay zeka asistanınızla **kendi simülasyon ortamınızı** kuracaksınız (bölüm 7). Örneğin motor KV'si ya da kanat
+   açıklığı değişince ne olduğunu görecek, Pixhawk PID ayarını simülasyonda yapacaksınız.
 
 ---
 
@@ -52,7 +67,7 @@ sudo apt install python3 python3-venv python3-pip python3-tk git
 
 Git ile:
 ```bash
-git clone https://github.com/printbora/dobot-dijital-ikiz
+git clone https://github.com/printbora/dijital-ikiz-atolyesi
 ```
 Git yoksa: bu sayfanın üstündeki yeşil **Code** düğmesi → **Download ZIP** → ZIP'i açın.
 
@@ -104,7 +119,7 @@ Hata alırsanız sayfanın sonundaki **Sorun giderme** tablosuna bakın.
 
 ---
 
-## 2. Simülasyonu izleyin
+## 2. Robot hücresi: simülasyonu izleyin
 
 ```bash
 python ornekler/izle.py
@@ -117,7 +132,7 @@ Bir MuJoCo penceresi açılır. Hazır denetleyici 6 küpü sırayla alıp kutul
 
 ---
 
-## 3. Kolu kendiniz sürün
+## 3. Robot hücresi: kolu kendiniz sürün
 
 ```bash
 python ornekler/elle_kontrol.py
@@ -150,7 +165,7 @@ ulaşamayacağı bir yer isterseniz komut reddedilir ve nedeni alttaki kırmız�
 
 ---
 
-## 4. Robot neyi görüyor?
+## 4. Robot hücresi: robot neyi görüyor?
 
 ![robot kamerası](belgeler/kamera.gif)
 
@@ -171,7 +186,7 @@ karşılaştırma içindir.
 
 ---
 
-## 5. Bir şeyi değiştirin, ne olduğunu görün
+## 5. Robot hücresi: bir şeyi değiştirin, ne olduğunu görün
 
 ![kalibrasyon hatası deneyi](belgeler/deney_kalibrasyon.gif)
 
@@ -197,49 +212,15 @@ Hazır deneylerin sonuçları ve yorumları: [`deneyler/OZET.md`](deneyler/OZET.
 
 ---
 
-## 6. Kendi sisteminizin dijital ikizini kurun
-
-Bu depo yapay zeka asistanlarının okuması için yazılmış iki rehber içerir:
-
-- [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md): dijital ikizin katmanları, tasarım kararları ve gerçek sistemle ikiz
-  arasındaki farktan çıkan dersler.
-- [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md): fizik motorunu uçağa, drone'a, kara aracına ya da kendi STL
-  dosyalarınıza uyarlama, hangi programların kurulacağı ve hazır tarifler (motor KV'si, kanat açıklığı ve havada
-  kalma süresi, Pixhawk PID ayarı, kara aracı).
-
-Claude, ChatGPT, Copilot, Cursor gibi bir asistana bu depoyu verin ve şunu yazın. Köşeli parantezleri kendi
-bilgilerinizle doldurun:
-
-> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku. Kendi simülasyonumu nasıl
-> yapacağımı öğrenmek istiyorum. Sistemim: **[ör. 4 rotorlu drone / sabit kanatlı model uçak / tekerlekli robot]**.
-> Simülasyonda görmek istediklerim: **[ör. motor KV'sini değiştirince uçuş süresi ve akım nasıl değişir · kanat
-> açıklığını değiştirince ne kadar havada kalır · Pixhawk PID ayarlarını simülasyonda nasıl yaparım]**.
-> Elimdeki veriler: **[ör. STL dosyaları, tartılmış ağırlık, motor/pervane/batarya bilgisi, uçuş kaydı]**.
-> Bilgisayarım: **[Windows / Ubuntu / macOS]**. Önce bana eksik bilgiler için sorular sor, sonra bir plan yaz,
-> sonra çalışan en basit simülasyonu kur ve istediğim parametreyi tarayıp sonucu tabloyla göster.
-
-STL dosyalarınız varsa önce şunu çalıştırın. Dosyanın birimini, boyutlarını, ağırlık merkezini ve ataletini
-gösterir:
-```bash
-python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
-```
-
-> **Not:** Bu yöntem **basit** dijital ikizler içindir: hızlı kurulur, her şeyi görülebilir, sonuçları yaklaşıktır.
-> Daha gerçekçi sonuç gerektiğinde aynı yapı **JSBSim** (uçuş dinamiği), **FlightGear** (uçuş görüntüsü ve arazi),
-> **Gazebo** (robot ve sensör simülasyonu) ya da **PX4/ArduPilot SITL** (gerçek otopilot yazılımı) ile kurulabilir.
-> Asistanınız bunu size `FIZIK_UYARLAMA.md` üzerinden anlatacaktır.
-
----
-
 <a id="tekne-ikizi"></a>
 
-## 7. İkinci örnek: tekne ikizi
+## 6. Tekne: akıntıda rota takibi
 
 > 🙏 Bu örneği **Gürsel** ([@gurselturkeri](https://github.com/gurselturkeri)) hazırladı ve depoya katkı olarak gönderdi. Rehberi izleyerek sıfırdan bir ikiz kurmanın,
 > sonuçlarını dürüstçe doğrulamanın ve sınırlarını açıkça yazmanın çok güzel bir örneği oldu. Katkısı için çok
 > teşekkür ederiz!
 
-Bu rehberle kurulmuş ikinci bir örnek: iki döner motorlu bir **WAM-V** insansız su üstü aracı, GPS ve IMU ile iki
+Atölyenin ikinci ortamı, rehberi izleyerek kurulmuş bir öğrenci katkısı: iki döner motorlu bir **WAM-V** insansız su üstü aracı, GPS ve IMU ile iki
 noktalı bir rotayı izliyor. Robot hücresindeki katman yapısının (parametreler → fizik → aktüatör → sensör →
 arayüz → denetleyici → deney → doğrulama) başka bir sisteme nasıl taşındığını gösteriyor. Kendi projenize
 başlarken iyi bir kalıptır.
@@ -271,6 +252,45 @@ denetleyicinin akıntıyı karşılayan bir ileri beslemesi yok. Bunu eklemek iy
 
 ---
 
+<a id="kendi-ortaminiz"></a>
+
+## 7. Kendi simülasyon ortamınızı kurun
+
+Bu depo yapay zeka asistanlarının okuması için yazılmış iki rehber içerir:
+
+- [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md): dijital ikizin katmanları, tasarım kararları ve gerçek sistemle ikiz
+  arasındaki farktan çıkan dersler.
+- [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md): fizik motorunu uçağa, drone'a, kara aracına ya da kendi STL
+  dosyalarınıza uyarlama, hangi programların kurulacağı ve hazır tarifler (motor KV'si, kanat açıklığı ve havada
+  kalma süresi, Pixhawk PID ayarı, kara aracı).
+
+Claude, ChatGPT, Copilot, Cursor gibi bir asistana bu depoyu verin ve şunu yazın. Köşeli parantezleri kendi
+bilgilerinizle doldurun:
+
+> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku. Kendi simülasyonumu nasıl
+> yapacağımı öğrenmek istiyorum. Sistemim: **[ör. 4 rotorlu drone / sabit kanatlı model uçak / tekerlekli robot]**.
+> Simülasyonda görmek istediklerim: **[ör. motor KV'sini değiştirince uçuş süresi ve akım nasıl değişir · kanat
+> açıklığını değiştirince ne kadar havada kalır · Pixhawk PID ayarlarını simülasyonda nasıl yaparım]**.
+> Elimdeki veriler: **[ör. STL dosyaları, tartılmış ağırlık, motor/pervane/batarya bilgisi, uçuş kaydı]**.
+> Bilgisayarım: **[Windows / Ubuntu / macOS]**. Önce bana eksik bilgiler için sorular sor, sonra bir plan yaz,
+> sonra çalışan en basit simülasyonu kur ve istediğim parametreyi tarayıp sonucu tabloyla göster.
+
+STL dosyalarınız varsa önce şunu çalıştırın. Dosyanın birimini, boyutlarını, ağırlık merkezini ve ataletini
+gösterir:
+```bash
+python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
+```
+
+> **Not:** Bu yöntem **basit** dijital ikizler içindir: hızlı kurulur, her şeyi görülebilir, sonuçları yaklaşıktır.
+> Daha gerçekçi sonuç gerektiğinde aynı yapı **JSBSim** (uçuş dinamiği), **FlightGear** (uçuş görüntüsü ve arazi),
+> **Gazebo** (robot ve sensör simülasyonu) ya da **PX4/ArduPilot SITL** (gerçek otopilot yazılımı) ile kurulabilir.
+> Asistanınız bunu size `FIZIK_UYARLAMA.md` üzerinden anlatacaktır.
+
+**Ortamınızı atölyeye ekleyin:** çalışan bir ortam kurduysanız GitHub'da depoyu çatallayıp (fork) bir pull request
+gönderin. Tekne ortamı da böyle bir katkıyla atölyeye girdi.
+
+---
+
 ## Sorun giderme
 
 | Hata | Çözüm |
@@ -293,8 +313,8 @@ Testleri çalıştırmak için: `python -m pytest -q tests tekne/tests` (45 test
 
 | Klasör | İçerik |
 |---|---|
-| `tekne/` | **İkinci örnek:** WAM-V teknesinin ikizi (model, denetleyici, parametre taraması, testler) |
-| `dobot_twin/` | **İkizin kendisi.** `params.py` (bütün sayılar tek yerde) · `scene.py` (parametrelerden MuJoCo sahnesi) · `kinematics.py` (kol geometrisi) · `sim.py` (zaman adımı, kol hareketi, vakum, bant, kamera kusurları, olay kaydı) |
+| `tekne/` | **Tekne ortamı:** WAM-V teknesinin ikizi (model, denetleyici, parametre taraması, testler) |
+| `dobot_twin/` | **Robot hücresi ortamı.** `params.py` (bütün sayılar tek yerde) · `scene.py` (parametrelerden MuJoCo sahnesi) · `kinematics.py` (kol geometrisi) · `sim.py` (zaman adımı, kol hareketi, vakum, bant, kamera kusurları, olay kaydı) |
 | `cell/` | **Ortak arayüz.** `api.py`: denetleyicinin konuştuğu tek arayüz. `ros_cell.py`: aynı arayüzün gerçek hücre (ROS 2) karşılığı. `controller_baseline.py`: basit, geliştirilmeye açık denetleyici |
 | `ornekler/` | `ilk_bakis.py`, `izle.py`, `elle_kontrol.py`, `bolum_video.py`, `deney.py` |
 | `deneyler/` | Hazır deneylerin sonuçları (tablo + grafik + ham veri) |
@@ -311,7 +331,7 @@ Testleri çalıştırmak için: `python -m pytest -q tests tekne/tests` (45 test
 
 - **Gürsel** ([@gurselturkeri](https://github.com/gurselturkeri)): tekne (WAM-V) ikizi örneği, `tekne/` klasörü.
 
-Siz de kendi ikizinizi bu depoya örnek olarak ekleyebilirsiniz: GitHub'da depoyu çatallayıp (fork) bir pull request gönderin.
+Siz de kendi ortamınızı atölyeye ekleyebilirsiniz (bölüm 7).
 
 ## Lisans
 
