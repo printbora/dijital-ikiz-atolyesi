@@ -2,11 +2,7 @@
 
 **Çalışan simülasyon ortamları ve kendi ortamınızı kurma rehberi**
 
-Bir sistemin bilgisayardaki, gerçeğe benzeyecek şekilde kurulmuş kopyasına **dijital ikiz** denir. Bu atölyede gerçek sistemlerden yola çıkılarak kurulmuş simülasyon ortamları var. Hepsi aynı yöntemle yapıldı:
-
-- ortamları kurup çalıştırabilirsiniz,
-- bir parametreyi değiştirip ne olduğunu görebilirsiniz,
-- sonra yapay zeka asistanınızla **kendi sisteminizin** (drone, uçak, kara aracı, robot, tekne…) ortamını kurabilirsiniz.
+Bu atölyede gerçek sistemlerden yola çıkılarak kurulmuş simülasyon ortamları bulunuyor. Ortamları kendi bilgisayarınızda çalıştırabilir, bir parametreyi değiştirip sonucunu görebilir ve yapay zeka asistanınızın yardımıyla kendi sisteminizin (drone, uçak, kara aracı, robot, tekne…) simülasyon ortamını kurabilirsiniz.
 
 <table>
   <tr>
@@ -27,17 +23,53 @@ Bir sistemin bilgisayardaki, gerçeğe benzeyecek şekilde kurulmuş kopyasına 
 |---|---|---|---|---|
 | **Robot hücresi** | FabLab'daki Dobot Magician kol, konveyör bant ve derinlik kamerası: kol, kameradan küpleri bulup rengine göre kutulara ayırıyor | MuJoCo | `dobot_twin/`, `cell/`, `ornekler/` | FabLab |
 | **Tekne** | iki motorlu WAM-V insansız su üstü aracı: GPS ve IMU ile rota takibi, akıntı | saf Python | `tekne/` | [@gurselturkeri](https://github.com/gurselturkeri) |
-| **Sizin ortamınız** | drone, uçak, kara aracı, robot… | size uygun olan | | [bölüm 7](#kendi-ortaminiz) |
+| **Sizin ortamınız** | drone, uçak, kara aracı, robot… | size uygun olan | | [bölüm 1](#kendi-ortaminiz) |
 
-**Bu sayfada üç şey yapacaksınız:**
+**Bu sayfada şunları yapabilirsiniz:**
 
-1. Atölyeyi kendi bilgisayarınızda **kurup çalıştıracaksınız** (yaklaşık 10 dakika).
-2. Ortamları **deneyeceksiniz**: robot kolu düğmelerle kendiniz süreceksiniz (bölüm 2-5), teknenin akıntıda nasıl sürüklendiğini göreceksiniz (bölüm 6).
-3. Yapay zeka asistanınızla **kendi simülasyon ortamınızı** kuracaksınız (bölüm 7). Örneğin motor KV'si ya da kanat açıklığı değişince ne olduğunu görecek, Pixhawk PID ayarını simülasyonda yapacaksınız.
+1. Yapay zeka asistanınızla **kendi simülasyon ortamınızı** kurabilirsiniz (bölüm 1). Örneğin motor KV'si ya da kanat açıklığı değişince ne olduğunu görebilir, Pixhawk PID ayarını simülasyonda deneyebilirsiniz.
+2. Atölyeyi kendi bilgisayarınıza **kurup çalıştırabilirsiniz** (bölüm 2, yaklaşık 10 dakika).
+3. Hazır ortamları **deneyebilirsiniz**: robot kolu düğmelerle kendiniz sürebilir (bölüm 3-6), teknenin akıntıda nasıl sürüklendiğini görebilirsiniz (bölüm 7).
 
 ---
 
-## 1. Kurulum
+<a id="kendi-ortaminiz"></a>
+
+## 1. Kendi simülasyon ortamınız
+
+Kendi ortamınızı kurmak için bir yapay zeka asistanı (Claude, ChatGPT, Copilot, Cursor…) kullanabilirsiniz. Asistanınıza bu depoyu verip **şu iki dosyayı okutmanız yeterli**:
+
+| Dosya | Asistana ne öğretir |
+|---|---|
+| [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md) | bir simülasyon ortamının katmanları, tasarım kararları, gerçek sistemle simülasyon arasındaki farktan çıkan dersler |
+| [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md) | fizik motorunu uçağa, drone'a, kara aracına ya da kendi STL dosyalarınıza uyarlama, hangi programların kurulacağı ve hazır tarifler (motor KV'si, kanat açıklığı ve havada kalma süresi, Pixhawk PID ayarı, kara aracı) |
+
+Asistan depoya erişemiyorsa depo bağlantısını paylaşabilir ya da bu iki dosyayı indirip sohbete ekleyebilirsiniz.
+
+Ardından aşağıdaki metni kopyalayıp asistana yazabilirsiniz (kutunun sağ üst köşesindeki düğmeyle kopyalanır). Köşeli parantezleri kendi bilgilerinizle doldurmanız yeterli:
+
+```text
+Bu depodaki IKIZ_REHBERI.md ve FIZIK_UYARLAMA.md dosyalarını baştan sona oku.
+Kendi simülasyonumu nasıl yapacağımı öğrenmek istiyorum.
+Sistemim: [ör. 4 rotorlu drone / sabit kanatlı model uçak / tekerlekli robot].
+Simülasyonda görmek istediklerim: [ör. motor KV'sini değiştirince uçuş süresi ve akım nasıl değişir · kanat açıklığını değiştirince ne kadar havada kalır · Pixhawk PID ayarlarını simülasyonda nasıl yaparım].
+Elimdeki veriler: [ör. STL dosyaları, tartılmış ağırlık, motor/pervane/batarya bilgisi, uçuş kaydı].
+Bilgisayarım: [Windows / Ubuntu / macOS].
+Önce bana eksik bilgiler için sorular sor, sonra bir plan yaz, sonra çalışan en basit simülasyonu kur ve istediğim parametreyi tarayıp sonucu tabloyla göster.
+```
+
+STL dosyalarınız varsa önce şu komutla inceleyebilirsiniz. Dosyanın birimini, boyutlarını, ağırlık merkezini ve ataletini gösterir (komutun çalışması için atölyenin kurulu olması gerekir, bölüm 2):
+```bash
+python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
+```
+
+> **Not:** Bu yöntem **basit** simülasyon ortamları içindir: hızlı kurulur, her şeyi görülebilir, sonuçları yaklaşıktır. Daha gerçekçi sonuç gerektiğinde aynı yapı **JSBSim** (uçuş dinamiği), **FlightGear** (uçuş görüntüsü ve arazi), **Gazebo** (robot ve sensör simülasyonu) ya da **PX4/ArduPilot SITL** (gerçek otopilot yazılımı) ile kurulabilir. Asistanınız bunu size `FIZIK_UYARLAMA.md` üzerinden anlatacaktır.
+
+**Ortamınızı atölyeye ekleyebilirsiniz:** çalışan bir ortam kurduysanız GitHub'da depoyu çatallayıp (fork) bir pull request gönderebilirsiniz. Tekne ortamı da bir katkı olarak böyle eklendi.
+
+---
+
+## 2. Kurulum
 
 Ekran kartı gerekmez. Ubuntu 22.04'te sınandı. Windows ve macOS'te de çalışması beklenir ama orada denenmedi.
 
@@ -111,7 +143,7 @@ kaydedildi: ilk_bakis_derinlik.png ilk_bakis_genel.png ilk_bakis_kamera.png
 
 ---
 
-## 2. Robot hücresi: simülasyonu izleyin
+## 3. Robot hücresi: simülasyonu izleme
 
 ```bash
 python ornekler/izle.py
@@ -124,7 +156,7 @@ Bir MuJoCo penceresi açılır. Hazır denetleyici 6 küpü sırayla alıp kutul
 
 ---
 
-## 3. Robot hücresi: kolu kendiniz sürün
+## 4. Robot hücresi: kolu elle sürme
 
 ```bash
 python ornekler/elle_kontrol.py
@@ -143,7 +175,7 @@ python ornekler/elle_kontrol.py
 | Banda küp ekle | kırmızı / yeşil / mavi / sarı | 1 2 3 4 |
 | Başlangıç konumu | eve dön | H |
 
-**Bir küpü elle alıp kutusuna bırakın:**
+**Bir küpü elle alıp kutusuna bırakmayı şöyle deneyebilirsiniz:**
 1. **kırmızı** ile bir küp ekleyin. Bandı 60 mm/s'ye getirin.
 2. Küp kolun önüne gelince **durdur**'a basın.
 3. **banttaki en yakın küpün üstüne git** düğmesine basın. Vantuz, kameranın bulduğu küpün 20 mm üstüne gider.
@@ -155,7 +187,7 @@ Fazla inerseniz **"EZDİ"**, küpün ortasını kaçırırsanız **"vakum tutmad
 
 ---
 
-## 4. Robot hücresi: robot neyi görüyor?
+## 5. Robot hücresi: robot neyi görüyor?
 
 ![robot kamerası](belgeler/kamera.gif)
 
@@ -174,11 +206,11 @@ Kolu yöneten program (denetleyici) **yalnızca** şunları görür:
 
 ---
 
-## 5. Robot hücresi: bir şeyi değiştirin, ne olduğunu görün
+## 6. Robot hücresi: bir parametreyi değiştirip sonucu görme
 
 ![kalibrasyon hatası deneyi](belgeler/deney_kalibrasyon.gif)
 
-Soldaki kamera doğru yerde, sağdakinin yeri 8 mm kaymış. Kol küpün yanına iniyor ve vakum tutmuyor. Bunu kendiniz deneyin:
+Soldaki kamera doğru yerde, sağdakinin yeri 8 mm kaymış. Kol küpün yanına iniyor ve vakum tutmuyor. Bunu kendiniz de deneyebilirsiniz:
 
 ```bash
 python ornekler/deney.py --ayar kalibrasyon.kamera_x_mm --degerler 0 4 8 12
@@ -201,11 +233,11 @@ Hazır deneylerin sonuçları ve yorumları: [`deneyler/OZET.md`](deneyler/OZET.
 
 <a id="tekne-ikizi"></a>
 
-## 6. Tekne: akıntıda rota takibi
+## 7. Tekne: akıntıda rota takibi
 
 > 🙏 Tekne örneğini hazırlayıp atölyeye eklediği ve sistemi test ettiği için **Gürsel**'e ([@gurselturkeri](https://github.com/gurselturkeri)) teşekkür ederiz!
 
-Atölyenin ikinci ortamı, rehberi izleyerek kurulmuş bir katkı: iki döner motorlu bir **WAM-V** insansız su üstü aracı, GPS ve IMU ile iki noktalı bir rotayı izliyor. Robot hücresindeki katman yapısının (parametreler → fizik → aktüatör → sensör → arayüz → denetleyici → deney → doğrulama) başka bir sisteme nasıl taşındığını gösteriyor. Kendi projenize başlarken iyi bir kalıptır.
+Atölyenin ikinci ortamı, rehberi izleyerek kurulmuş bir katkı: iki döner motorlu bir **WAM-V** insansız su üstü aracı, GPS ve IMU ile iki noktalı bir rotayı izliyor. Robot hücresindeki katman yapısının (parametreler → fizik → aktüatör → sensör → arayüz → denetleyici → deney → doğrulama) başka bir sisteme nasıl taşındığını gösteriyor. Kendi projenize başlarken kalıp olarak kullanabilirsiniz.
 
 ![tekne ikizi: akıntısız ve akıntılı koşu](belgeler/tekne.gif)
 
@@ -225,31 +257,7 @@ python -m tekne.dogrulama                                                       
 python -m pytest -q tekne/tests                                                 # 35 test
 ```
 
-Taranabilecek diğer ayarlar: `sensors.gps_pos_sigma` (GPS gürültüsü), `thrusters.max_thrust` (motor gücü). Sonuçlar ve modelin sınırları: [`tekne/README.md`](tekne/README.md). Akıntıda neden başarısız olduğu da orada: denetleyicinin akıntıyı karşılayan bir ileri beslemesi yok. Bunu eklemek iyi bir alıştırma.
-
----
-
-<a id="kendi-ortaminiz"></a>
-
-## 7. Kendi simülasyon ortamınızı kurun
-
-Bu depo yapay zeka asistanlarının okuması için yazılmış iki rehber içerir:
-
-- [`IKIZ_REHBERI.md`](IKIZ_REHBERI.md): dijital ikizin katmanları, tasarım kararları ve gerçek sistemle ikiz arasındaki farktan çıkan dersler.
-- [`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md): fizik motorunu uçağa, drone'a, kara aracına ya da kendi STL dosyalarınıza uyarlama, hangi programların kurulacağı ve hazır tarifler (motor KV'si, kanat açıklığı ve havada kalma süresi, Pixhawk PID ayarı, kara aracı).
-
-Claude, ChatGPT, Copilot, Cursor gibi bir asistana bu depoyu verin ve şunu yazın. Köşeli parantezleri kendi bilgilerinizle doldurun:
-
-> Bu depodaki `IKIZ_REHBERI.md` ve `FIZIK_UYARLAMA.md` dosyalarını baştan sona oku. Kendi simülasyonumu nasıl yapacağımı öğrenmek istiyorum. Sistemim: **[ör. 4 rotorlu drone / sabit kanatlı model uçak / tekerlekli robot]**. Simülasyonda görmek istediklerim: **[ör. motor KV'sini değiştirince uçuş süresi ve akım nasıl değişir · kanat açıklığını değiştirince ne kadar havada kalır · Pixhawk PID ayarlarını simülasyonda nasıl yaparım]**. Elimdeki veriler: **[ör. STL dosyaları, tartılmış ağırlık, motor/pervane/batarya bilgisi, uçuş kaydı]**. Bilgisayarım: **[Windows / Ubuntu / macOS]**. Önce bana eksik bilgiler için sorular sor, sonra bir plan yaz, sonra çalışan en basit simülasyonu kur ve istediğim parametreyi tarayıp sonucu tabloyla göster.
-
-STL dosyalarınız varsa önce şunu çalıştırın. Dosyanın birimini, boyutlarını, ağırlık merkezini ve ataletini gösterir:
-```bash
-python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
-```
-
-> **Not:** Bu yöntem **basit** dijital ikizler içindir: hızlı kurulur, her şeyi görülebilir, sonuçları yaklaşıktır. Daha gerçekçi sonuç gerektiğinde aynı yapı **JSBSim** (uçuş dinamiği), **FlightGear** (uçuş görüntüsü ve arazi), **Gazebo** (robot ve sensör simülasyonu) ya da **PX4/ArduPilot SITL** (gerçek otopilot yazılımı) ile kurulabilir. Asistanınız bunu size `FIZIK_UYARLAMA.md` üzerinden anlatacaktır.
-
-**Ortamınızı atölyeye ekleyin:** çalışan bir ortam kurduysanız GitHub'da depoyu çatallayıp (fork) bir pull request gönderin. Tekne ortamı da bir katkı olarak böyle eklendi.
+Taranabilecek diğer ayarlar: `sensors.gps_pos_sigma` (GPS gürültüsü), `thrusters.max_thrust` (motor gücü). Sonuçlar ve modelin sınırları: [`tekne/README.md`](tekne/README.md). Akıntıda neden başarısız olduğu da orada: denetleyicinin akıntıyı karşılayan bir ileri beslemesi yok. Bunu eklemeyi bir alıştırma olarak deneyebilirsiniz.
 
 ---
 
@@ -293,7 +301,7 @@ Testleri çalıştırmak için: `python -m pytest -q tests tekne/tests` (45 test
 
 - **Gürsel** ([@gurselturkeri](https://github.com/gurselturkeri)): tekne ortamı (`tekne/`) ve sistemin testi.
 
-Siz de kendi ortamınızı atölyeye ekleyebilirsiniz (bölüm 7).
+Siz de kendi ortamınızı atölyeye ekleyebilirsiniz (bölüm 1).
 
 ## Lisans
 
