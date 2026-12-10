@@ -8,7 +8,8 @@ rengine göre kutulara bırakıyor. Hepsi **MuJoCo** fizik motorunda, Python ile
 **Bu sayfada üç şey yapacaksınız:**
 
 1. Simülasyonu kendi bilgisayarınızda **kurup çalıştıracaksınız** (yaklaşık 10 dakika).
-2. Kolu **düğmelerle kendiniz süreceksiniz** ve sensörlerin ne gördüğünü izleyeceksiniz.
+2. Kolu **düğmelerle kendiniz süreceksiniz** ve sensörlerin ne gördüğünü izleyeceksiniz. İkinci örnek olarak
+   bir **tekne ikizini** de deneyebilirsiniz (bölüm 7).
 3. Yapay zeka asistanınızla **kendi sisteminizin** (drone, uçak, kara aracı, robot…) simülasyonunu kuracaksınız:
    ör. motor KV'si ya da kanat açıklığı değişince ne olur, Pixhawk PID ayarı nasıl yapılır.
 
@@ -221,16 +222,32 @@ python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
 
 ## 7. İkinci örnek: tekne ikizi
 
-Aynı katman yapısı bir su üstü aracına da uygulandı: iki döner motorlu **WAM-V** teknesi, iki noktalı bir rotayı
-GPS ve IMU ile takip ediyor. MuJoCo gerekmez, yalnız Python ve NumPy.
+Bu rehberle kurulmuş ikinci bir örnek: iki döner motorlu bir **WAM-V** insansız su üstü aracı, GPS ve IMU ile iki
+noktalı bir rotayı izliyor. Robot hücresindeki katman yapısının (parametreler → fizik → aktüatör → sensör →
+arayüz → denetleyici → deney → doğrulama) başka bir sisteme nasıl taşındığını gösteriyor. Kendi projenize
+başlarken iyi bir kalıptır.
+
+![tekne rotası](belgeler/tekne_rota.png)
+
+- **Fizik:** yatay düzlemde 3 serbestlik derecesi (ileri, yana, dönüş), ek kütle, doğrusal ve karesel sönüm,
+  sabit akıntı. MuJoCo gerekmez, yalnız Python ve NumPy.
+- **Denetleyici:** PID ve ileri besleme, iki motora itki dağıtımı. Denetleyici yalnız GPS ve IMU ölçümünü görür.
+- **Doğrulama:** sonuçlar ayrıntılı tekne simülatörü VRX'in kayıtlarıyla karşılaştırılıyor. İleri hareket
+  %3-6, dönüş %15 farkla tutuyor.
+
+Komutlar, Adım 4'teki sanal ortam etkinken depo klasöründen çalıştırılır:
 
 ```bash
-python -m tekne.deney --gorev                                              # rotayı bir kez koş
-python -m tekne.deney --ayar env.current_speed --degerler 0 0.05 0.1 0.25  # akıntıyı tara
-python -m tekne.dogrulama                                                  # VRX simülatörü ölçümleriyle karşılaştır
+python -m tekne.deney --gorev                                                   # rotayı bir kez koş (1 saniyeden kısa)
+python -m tekne.deney --ayar env.current_speed --degerler 0 0.05 0.1 0.25 0.5   # akıntıyı tara -> cikti/tekne/
+python -m tekne.deney --ayar vessel.mass --degerler 180 250 350 500             # tekne ağırlaşırsa ne olur?
+python -m tekne.dogrulama                                                       # VRX ile karşılaştırma tablosu
+python -m pytest -q tekne/tests                                                 # 35 test
 ```
 
-Kurulum, tarama sonuçları ve modelin sınırları: [`tekne/README.md`](tekne/README.md)
+Taranabilecek diğer ayarlar: `sensors.gps_pos_sigma` (GPS gürültüsü), `thrusters.max_thrust` (motor gücü). Sonuçlar
+ve modelin sınırları: [`tekne/README.md`](tekne/README.md). Akıntıda neden başarısız olduğu da orada:
+denetleyicinin akıntıyı karşılayan bir ileri beslemesi yok. Bunu eklemek iyi bir alıştırma.
 
 ---
 
@@ -247,7 +264,7 @@ Kurulum, tarama sonuçları ve modelin sınırları: [`tekne/README.md`](tekne/R
 | ROS kurulu terminalde testler `No module named 'yaml'` veriyor | `env -u PYTHONPATH python3 -m pytest -q tests/` |
 | Pencere çok yavaş | başka ağır programları kapatın; simülasyon gerçek zamana yetişemezse kendini yavaşlatır |
 
-Testleri çalıştırmak için: `python -m pytest -q tests/` (10 test geçmeli, 1 tanesi atlanır).
+Testleri çalıştırmak için: `python -m pytest -q tests tekne/tests` (45 test geçmeli, 1 tanesi atlanır).
 
 ---
 

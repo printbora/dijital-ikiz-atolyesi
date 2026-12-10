@@ -13,7 +13,8 @@ Gazebo/VRX gibi ayrıntılı bir fizik ortamına taşınabilir.
 ## Çalıştırma
 
 Yeni bağımlılık gerekmez; depo ortamındaki Python 3.10+, NumPy, Matplotlib ve
-pytest kullanılır. Depo kökünden:
+pytest kullanılır. Depo kökünden (aşağıdaki `env -u PYTHONPATH` öneki yalnız ROS kurulu terminallerde gerekir;
+diğerlerinde komutu doğrudan `python -m tekne.deney --gorev` biçiminde yazabilirsiniz):
 
 ```bash
 # Tek nominal görev ve nedenli olaylar

@@ -57,6 +57,11 @@ renkli küpler geliyor. Kol kameradan küpü buluyor, vakumla alıyor ve rengine
                       deney ortamı (ornekler/deney.py)   canlı ikiz (canli/ikiz_rviz.py)
 ```
 
+**İkinci çalışan örnek: `tekne/`.** Bu rehber izlenerek kurulmuş bir WAM-V su üstü aracı ikizi: `SORU.md`,
+`params.py` (ölçülmemiş değerler `# MEASURE` ile işaretli), `sim.py`, `arayuz.py`, `denetleyici.py`, `deney.py`,
+`dogrulama.py` (VRX simülatörüyle sayısal karşılaştırma) ve testler. Öğrencinin sistemi bir araç ya da hava aracıysa
+yapı olarak önce bu örneğe bak: MuJoCo gerektirmeyen, saf Python bir ikizin nasıl kurulduğunu gösterir.
+
 Çalıştırma: `README.md` → Hızlı başlangıç. Kodu okumaya buradan başla: `dobot_twin/params.py` (sayılar),
 `dobot_twin/sim.py` (davranış), `cell/api.py` (arayüz), `cell/controller_baseline.py` (örnek denetleyici).
 

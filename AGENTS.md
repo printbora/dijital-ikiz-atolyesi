@@ -8,4 +8,5 @@ Herhangi bir işe başlamadan önce iki dosyayı baştan sona oku:
 2. **[`FIZIK_UYARLAMA.md`](FIZIK_UYARLAMA.md)**: fizik motorunu uçağa, drone'a ya da öğrencinin kendi STL'lerine
    uyarlama ve **hangi kütüphanelerin kurulacağı**.
 
+İki çalışan örnek var: robot hücresi (`dobot_twin/`, `cell/`, MuJoCo) ve tekne (`tekne/`, saf Python).
 Kurulum ve komutlar [`README.md`](README.md) dosyasında.
