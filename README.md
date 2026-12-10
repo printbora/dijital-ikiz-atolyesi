@@ -219,6 +219,21 @@ python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
 
 ---
 
+## 7. İkinci örnek: tekne ikizi
+
+Aynı katman yapısı bir su üstü aracına da uygulandı: iki döner motorlu **WAM-V** teknesi, iki noktalı bir rotayı
+GPS ve IMU ile takip ediyor. MuJoCo gerekmez, yalnız Python ve NumPy.
+
+```bash
+python -m tekne.deney --gorev                                              # rotayı bir kez koş
+python -m tekne.deney --ayar env.current_speed --degerler 0 0.05 0.1 0.25  # akıntıyı tara
+python -m tekne.dogrulama                                                  # VRX simülatörü ölçümleriyle karşılaştır
+```
+
+Kurulum, tarama sonuçları ve modelin sınırları: [`tekne/README.md`](tekne/README.md)
+
+---
+
 ## Sorun giderme
 
 | Hata | Çözüm |
@@ -241,6 +256,7 @@ Testleri çalıştırmak için: `python -m pytest -q tests/` (10 test geçmeli, 
 
 | Klasör | İçerik |
 |---|---|
+| `tekne/` | **İkinci örnek:** WAM-V teknesinin ikizi (model, denetleyici, parametre taraması, testler) |
 | `dobot_twin/` | **İkizin kendisi.** `params.py` (bütün sayılar tek yerde) · `scene.py` (parametrelerden MuJoCo sahnesi) · `kinematics.py` (kol geometrisi) · `sim.py` (zaman adımı, kol hareketi, vakum, bant, kamera kusurları, olay kaydı) |
 | `cell/` | **Ortak arayüz.** `api.py`: denetleyicinin konuştuğu tek arayüz. `ros_cell.py`: aynı arayüzün gerçek hücre (ROS 2) karşılığı. `controller_baseline.py`: basit, geliştirilmeye açık denetleyici |
 | `ornekler/` | `ilk_bakis.py`, `izle.py`, `elle_kontrol.py`, `bolum_video.py`, `deney.py` |
