@@ -3,7 +3,18 @@
 Gerçek bir robot hücresinin bilgisayardaki kopyası. Kol, kameradan bant üzerindeki küpleri buluyor, vakumla alıyor ve
 rengine göre kutulara bırakıyor. Hepsi **MuJoCo** fizik motorunda, Python ile çalışıyor.
 
-![ikiz çalışırken](belgeler/bolum.gif)
+<table>
+  <tr>
+    <td align="center">
+      <img src="belgeler/bolum.gif" width="340" alt="robot hücresi ikizi"><br>
+      <sub><b>Robot hücresi ikizi</b> (bu sayfadaki ana örnek)</sub>
+    </td>
+    <td align="center">
+      <a href="#tekne-ikizi"><img src="belgeler/tekne.gif" width="520" alt="tekne ikizi"></a><br>
+      <sub><b>Tekne ikizi</b> (bölüm 7) · Made by <a href="https://github.com/gurselturkeri">@gurselturkeri</a></sub>
+    </td>
+  </tr>
+</table>
 
 **Bu sayfada üç şey yapacaksınız:**
 
@@ -220,9 +231,11 @@ python araclar/stl_incele.py parcam.stl --birim mm --kutle 0.35
 
 ---
 
+<a id="tekne-ikizi"></a>
+
 ## 7. İkinci örnek: tekne ikizi
 
-> 🙏 Bu örneği **Gürsel** hazırladı ve depoya katkı olarak gönderdi. Rehberi izleyerek sıfırdan bir ikiz kurmanın,
+> 🙏 Bu örneği **Gürsel** ([@gurselturkeri](https://github.com/gurselturkeri)) hazırladı ve depoya katkı olarak gönderdi. Rehberi izleyerek sıfırdan bir ikiz kurmanın,
 > sonuçlarını dürüstçe doğrulamanın ve sınırlarını açıkça yazmanın çok güzel bir örneği oldu. Katkısı için çok
 > teşekkür ederiz!
 
@@ -296,7 +309,7 @@ Testleri çalıştırmak için: `python -m pytest -q tests tekne/tests` (45 test
 
 ## Teşekkür
 
-- **Gürsel**: tekne (WAM-V) ikizi örneği, `tekne/` klasörü.
+- **Gürsel** ([@gurselturkeri](https://github.com/gurselturkeri)): tekne (WAM-V) ikizi örneği, `tekne/` klasörü.
 
 Siz de kendi ikizinizi bu depoya örnek olarak ekleyebilirsiniz: GitHub'da depoyu çatallayıp (fork) bir pull request gönderin.
 
